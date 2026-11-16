@@ -221,7 +221,12 @@
   const lang = (function(){
     const u = new URLSearchParams(location.search).get('lang');
     const s = localStorage.getItem('vibe_lang');
-    return (u === 'es' || (!u && s === 'es')) ? 'es' : 'en';
+    const browserEs = (navigator.language || '').toLowerCase().startsWith('es');
+    if (u === 'es') return 'es';
+    if (u === 'en') return 'en';
+    if (s === 'es') return 'es';
+    if (s === 'en') return 'en';
+    return browserEs ? 'es' : 'en';
   })();
   localStorage.setItem('vibe_lang', lang);
   const ES_UI = {

@@ -308,12 +308,13 @@
   // Get product id from URL
   const params = new URLSearchParams(window.location.search);
   const pid = params.get('id');
-  const LANGS = ['en','zh','es'];
+  const LANGS = ['en','es'];
   const LANG_KEY = 'vibe_lang';
   const _urlLang = params.get('lang');
   const _savedLang = localStorage.getItem(LANG_KEY);
   if (LANGS.includes(_urlLang)) lang = _urlLang;
   else if (LANGS.includes(_savedLang)) lang = _savedLang;
+  else if ((navigator.language || '').toLowerCase().startsWith('es')) lang = 'es';
   localStorage.setItem(LANG_KEY, lang);
 
   function pName(p) {

@@ -358,12 +358,13 @@
 
   let allP = [], shown = [], activeCat = 'ALL', cart = [];
 
-  const LANGS = ['en','zh','es'];
+  const LANGS = ['en','es']; // storefront: English + Spanish (zh kept in dict for internal use only)
   const LANG_KEY = 'vibe_lang';
   let lang = (function(){
     const urlLang = new URLSearchParams(location.search).get('lang');
     const saved = localStorage.getItem(LANG_KEY);
-    const pick = LANGS.includes(urlLang) ? urlLang : (LANGS.includes(saved) ? saved : 'en');
+    const browserEs = (navigator.language || '').toLowerCase().startsWith('es');
+    const pick = LANGS.includes(urlLang) ? urlLang : (LANGS.includes(saved) ? saved : (browserEs ? 'es' : 'en'));
     localStorage.setItem(LANG_KEY, pick);
     return pick;
   })();
