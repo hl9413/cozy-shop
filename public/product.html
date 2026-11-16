@@ -275,13 +275,17 @@
 
   const T = {
     en: { about:'About this item', size:'Select Size', add:'Add to Cart', toast:'🛍️ Added to cart!', loading:'Loading...' },
-    zh: { about:'商品详情', size:'选择尺码', add:'加入购物车', toast:'🛍️ 已加入购物车！', loading:'加载中...' }
+    zh: { about:'商品详情', size:'选择尺码', add:'加入购物车', toast:'🛍️ 已加入购物车！', loading:'加载中...' },
+    es: { about:'Descripción del producto', size:'Elige tu talla', add:'Añadir al carrito', toast:'🛍️ ¡Añadido al carrito!', loading:'Cargando...' }
   };
 
   const CAT_NAMES = {
     en: { scarf:'Scarves',shoes:'Shoes',hat:'Hats',accessories:'Accessories',bag:'Bags',top:'Tops',pants:'Pants',socks:'Socks' },
-    zh: { scarf:'围巾',shoes:'鞋子',hat:'帽子',accessories:'饰品',bag:'包包',top:'上衣',pants:'裤子',socks:'袜子' }
+    zh: { scarf:'围巾',shoes:'鞋子',hat:'帽子',accessories:'饰品',bag:'包包',top:'上衣',pants:'裤子',socks:'袜子' },
+    es: { scarf:'Bufandas',shoes:'Zapatillas',hat:'Gorros',accessories:'Accesorios',bag:'Bolsos',top:'Tops',pants:'Pantalones',socks:'Calcetines' }
   };
+
+  const SIZE_LABEL = { en:'Free Size', zh:'均码', es:'Talla única' };
 
   const SIZES = {
     shoes:  ['38','39','40','41','42','43','44','45'],
@@ -304,8 +308,24 @@
   // Get product id from URL
   const params = new URLSearchParams(window.location.search);
   const pid = params.get('id');
-  const langParam = params.get('lang');
-  if (langParam === 'zh') lang = 'zh';
+  const LANGS = ['en','zh','es'];
+  const LANG_KEY = 'vibe_lang';
+  const _urlLang = params.get('lang');
+  const _savedLang = localStorage.getItem(LANG_KEY);
+  if (LANGS.includes(_urlLang)) lang = _urlLang;
+  else if (LANGS.includes(_savedLang)) lang = _savedLang;
+  localStorage.setItem(LANG_KEY, lang);
+
+  function pName(p) {
+    if (lang === 'zh') return p.title_zh || p.title_en;
+    if (lang === 'es') return p.title_es || p.title_en;
+    return p.title_en;
+  }
+  function pDesc(p) {
+    if (lang === 'zh') return p.description_zh || p.description_en;
+    if (lang === 'es') return p.description_es || p.description_en;
+    return p.description_en;
+  }
 
   async function loadProduct() {
     let products = [];
@@ -325,13 +345,14 @@
     document.getElementById('loading').style.display = 'none';
     document.getElementById('content').style.display = 'block';
 
-    const name = lang==='zh' ? (product.title_zh||product.title_en) : product.title_en;
+    const name = pName(product);
+    document.documentElement.lang = lang === 'zh' ? 'zh' : lang;
     document.getElementById('h-title').textContent = name;
     document.getElementById('info-cat').textContent = catNames[product.category] || product.category || '';
     document.getElementById('info-name').textContent = name;
     document.getElementById('info-price').textContent = `$${Number(product.price_usd).toFixed(2)}`;
     document.getElementById('desc-title').textContent = t.about;
-    document.getElementById('desc-txt').textContent = lang==='zh' ? (product.description_zh||product.description_en) : product.description_en;
+    document.getElementById('desc-txt').textContent = pDesc(product);
     document.getElementById('size-title').textContent = t.size;
     document.getElementById('add-btn-txt').textContent = t.add;
 
@@ -361,7 +382,9 @@
         notice.style.display = 'block';
         notice.innerHTML = lang === 'zh'
           ? '⚠️ 购买前请先联系卖家，提供收货地址及付款凭证。'
-          : '⚠️ Please contact seller before purchasing. Provide your shipping address & proof of payment.';
+          : lang === 'es'
+            ? '⚠️ Contacta con el vendedor antes de comprar. Indica tu dirección de envío y el comprobante de pago.'
+            : '⚠️ Please contact seller before purchasing. Provide your shipping address & proof of payment.';
       }
     }
     // Min qty note
@@ -370,7 +393,9 @@
       if (note) {
         note.textContent = lang === 'zh'
           ? `📦 最低购买数量：${product.min_qty} 双`
-          : `📦 Minimum order: ${product.min_qty} pairs`;
+          : lang === 'es'
+            ? `📦 Pedido mínimo: ${product.min_qty} pares`
+            : `📦 Minimum order: ${product.min_qty} pairs`;
       }
     }
 
@@ -433,7 +458,7 @@
     wrap.innerHTML = '';
     sizeList.forEach((s, i) => {
       const btn = document.createElement('button'); btn.className = 'size-btn' + (i===0?' on':'');
-      btn.textContent = s;
+      btn.textContent = s === 'Free Size' ? SIZE_LABEL[lang] : s;
       if (i===0) selectedSize = s;
       btn.onclick = () => {
         selectedSize = s;
@@ -467,7 +492,7 @@
   }
 
   function goBack() { window.history.length>1 ? window.history.back() : window.location.href='/'; }
-  function goCart() { window.location.href = '/cart.html'; }
+  function goCart() { window.location.href = `/cart.html?lang=${lang}`; }
 
   cart = loadCart();
   updateCartBadge();

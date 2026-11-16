@@ -356,7 +356,17 @@
     tg.setBackgroundColor?.('#FFF5F0');
   }
 
-  let lang = 'en', allP = [], shown = [], activeCat = 'ALL', cart = [];
+  let allP = [], shown = [], activeCat = 'ALL', cart = [];
+
+  const LANGS = ['en','zh','es'];
+  const LANG_KEY = 'vibe_lang';
+  let lang = (function(){
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    const saved = localStorage.getItem(LANG_KEY);
+    const pick = LANGS.includes(urlLang) ? urlLang : (LANGS.includes(saved) ? saved : 'en');
+    localStorage.setItem(LANG_KEY, pick);
+    return pick;
+  })();
 
   const T = {
     en: {
@@ -376,10 +386,29 @@
       pills: ['🧣 围巾','👟 鞋子','🎒 包包'],
       sec: '✨ 全部商品', toast: '🛍️ 已加入购物车！',
       cartLbl: '购物车', foot: '满 $80 全球免运费 🌍',
-      toggle: 'EN', catAll: '全部', items: '件',
+      toggle: 'ES', catAll: '全部', items: '件',
       cats: { scarf:'围巾', shoes:'鞋子', hat:'帽子', accessories:'饰品', bag:'包包', top:'上衣', pants:'裤子', socks:'袜子' }
+    },
+    es: {
+      tag: '🔥 Nueva temporada',
+      titleHtml: 'Tu estilo,<br><span class="grad">tu vibra ✨</span>',
+      sub: 'Bufandas, zapatillas, gorros, bolsos y looks — para chicas que se mueven, brillan y arrasan.',
+      pills: ['🧣 Bufandas','👟 Zapatillas','🎒 Bolsos'],
+      sec: '✨ Todo el catálogo', toast: '🛍️ ¡Añadido al carrito!',
+      cartLbl: 'Carrito', foot: 'Envío gratis en pedidos de $80+ 🌍',
+      toggle: 'EN', catAll: 'Todo', items: 'artículos',
+      cats: { scarf:'Bufandas', shoes:'Zapatillas', hat:'Gorros', accessories:'Accesorios', bag:'Bolsos', top:'Tops', pants:'Pantalones', socks:'Calcetines' }
     }
   };
+
+  // Product name / description in current language, with graceful fallback
+  function pName(p) {
+    if (lang === 'zh') return p.title_zh || p.title_en;
+    if (lang === 'es') return p.title_es || p.title_en;
+    return p.title_en;
+  }
+  function nextLang() { return LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; }
+  const LANG_LABEL = { en:'EN', zh:'中文', es:'ES' };
   const CATS = ['ALL','socks','scarf','bag'];
   const CAT_EMOJI = { ALL:'🌟', scarf:'🧣', shoes:'👟', hat:'🧢', accessories:'💎', bag:'🎒', top:'👕', pants:'👖', socks:'🧦' };
 
@@ -389,11 +418,16 @@
     document.getElementById('mq').innerHTML = (words.map(w=>`<span>${w}</span>`).join('')).repeat(2);
   })();
 
-  function toggleLang() { lang = lang==='en'?'zh':'en'; applyLang(); buildCats(); renderGrid(); }
+  function toggleLang() {
+    lang = nextLang();
+    localStorage.setItem(LANG_KEY, lang);
+    applyLang(); buildCats(); renderGrid();
+  }
 
   function applyLang() {
     const t = T[lang];
-    document.getElementById('lang-btn').textContent = t.toggle;
+    document.documentElement.lang = lang === 'zh' ? 'zh' : lang;
+    document.getElementById('lang-btn').textContent = LANG_LABEL[nextLang()];
     document.getElementById('h-tag').textContent = t.tag;
     document.getElementById('h-title').innerHTML = t.titleHtml;
     document.getElementById('h-sub').textContent = t.sub;
@@ -473,7 +507,7 @@
       // Info
       const info = document.createElement('div'); info.className = 'card-info';
       const cat = document.createElement('div'); cat.className = 'card-cat'; cat.textContent = t.cats[p.category] || '';
-      const name = document.createElement('div'); name.className = 'card-name'; name.textContent = lang==='zh'?(p.title_zh||p.title_en):p.title_en;
+      const name = document.createElement('div'); name.className = 'card-name'; name.textContent = pName(p);
       const row = document.createElement('div'); row.className = 'card-row';
       const price = document.createElement('div'); price.className = 'card-price'; price.textContent = `$${Number(p.price_usd).toFixed(2)}`;
       const btn = document.createElement('button'); btn.className = 'add-btn'; btn.innerHTML = '+';
@@ -503,7 +537,7 @@
     document.getElementById('fab-n').textContent = n;
     document.getElementById('fab').style.display = n > 0 ? 'flex' : 'none';
   }
-  function goCart() { window.location.href = '/cart.html'; }
+  function goCart() { window.location.href = `/cart.html?lang=${lang}`; }
   function showToast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg; el.classList.add('show');

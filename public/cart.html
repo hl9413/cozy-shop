@@ -130,67 +130,67 @@
 
   <header>
     <button class="back-btn" onclick="goBack()">←</button>
-    <div class="header-title">🛍️ <span>My Cart</span></div>
+    <div class="header-title">🛍️ <span data-es="Mi carrito">My Cart</span></div>
   </header>
 
   <div class="page">
     <!-- Empty state -->
     <div id="empty">
       <div class="empty-emoji">🛍️</div>
-      <div class="empty-txt">Your cart is empty!</div>
-      <div class="empty-sub">Go find something cute 💕</div>
-      <button class="browse-btn" onclick="goBack()">Browse Products</button>
+      <div class="empty-txt" data-es="¡Tu carrito está vacío!">Your cart is empty!</div>
+      <div class="empty-sub" data-es="Ve a buscar algo bonito 💕">Go find something cute 💕</div>
+      <button class="browse-btn" onclick="goBack()" data-es="Ver productos">Browse Products</button>
     </div>
 
     <!-- Cart items -->
     <div class="card" id="cart-card" style="display:none;">
-      <div class="card-title">🛒 Cart Items</div>
+      <div class="card-title" data-es="🛒 Artículos">🛒 Cart Items</div>
       <div id="cart-items"></div>
       <div class="total-row">
-        <span class="total-label">Total</span>
+        <span class="total-label" data-es="Total">Total</span>
         <span class="total-amount" id="total-amt"></span>
       </div>
     </div>
 
     <!-- Shipping info -->
     <div class="card" id="ship-card" style="display:none;">
-      <div class="card-title">📮 Shipping Info</div>
+      <div class="card-title" data-es="📮 Datos de envío">📮 Shipping Info</div>
       <div class="field">
-        <label for="f-name">Full name <span class="req">*</span></label>
-        <input id="f-name" type="text" autocomplete="name" placeholder="Your full name" />
+        <label for="f-name" data-es="Nombre completo *">Full name <span class="req">*</span></label>
+        <input id="f-name" type="text" autocomplete="name" placeholder="Your full name" data-es-ph="Tu nombre y apellidos" />
       </div>
       <div class="field">
-        <label for="f-email">Email <span class="req">*</span></label>
+        <label for="f-email" data-es="Correo electrónico *">Email <span class="req">*</span></label>
         <input id="f-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
       </div>
       <div class="field">
-        <label for="f-phone">Phone / WhatsApp <span class="req">*</span></label>
+        <label for="f-phone" data-es="Teléfono / WhatsApp *">Phone / WhatsApp <span class="req">*</span></label>
         <input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 000 0000" />
       </div>
       <div class="field">
-        <label for="f-addr">Shipping address <span class="req">*</span></label>
-        <textarea id="f-addr" autocomplete="street-address" placeholder="Country / State / City&#10;Street, building, apt&#10;Postal code"></textarea>
+        <label for="f-addr" data-es="Dirección de envío *">Shipping address <span class="req">*</span></label>
+        <textarea id="f-addr" autocomplete="street-address" placeholder="Country / State / City&#10;Street, building, apt&#10;Postal code" data-es-ph="País / Provincia / Ciudad&#10;Calle, número, piso&#10;Código postal"></textarea>
       </div>
       <div class="field">
-        <label for="f-note">Note (optional)</label>
-        <input id="f-note" type="text" placeholder="Color, size or delivery note" />
+        <label for="f-note" data-es="Nota (opcional)">Note (optional)</label>
+        <input id="f-note" type="text" placeholder="Color, size or delivery note" data-es-ph="Color, talla o nota de entrega" />
       </div>
-      <div class="form-hint">* We need this to ship your order. Used only for delivery.</div>
+      <div class="form-hint" data-es="* Lo necesitamos para enviar tu pedido. Solo se usa para la entrega.">* We need this to ship your order. Used only for delivery.</div>
     </div>
 
     <!-- Payment -->
     <div class="card" id="pay-card" style="display:none;">
-      <div class="card-title">💳 Payment</div>
+      <div class="card-title" data-es="💳 Pago">💳 Payment</div>
 
-      <div class="pay-label">Pay with PayPal</div>
+      <div class="pay-label" data-es="Pagar con PayPal">Pay with PayPal</div>
       <button class="pay-btn pay-paypal" id="pp-btn" onclick="doPayPal()">
         🅿️ PayPal
       </button>
       <div id="capture-wrap"></div>
 
-      <div class="divider"><span>or</span></div>
+      <div class="divider"><span data-es="o">or</span></div>
 
-      <div class="pay-label">Pay with TON Crypto</div>
+      <div class="pay-label" data-es="Pagar con TON Crypto">Pay with TON Crypto</div>
       <button class="pay-btn pay-ton" id="ton-btn" onclick="doTON()">
         💎 TON Wallet
       </button>
@@ -203,9 +203,9 @@
     <div class="card" id="done-card" style="display:none;">
       <div class="success-box">
         <div class="big">🎉</div>
-        <div class="card-title" style="margin-bottom:0;">Order confirmed!</div>
+        <div class="card-title" style="margin-bottom:0;" data-es="¡Pedido confirmado!">Order confirmed!</div>
         <div class="ono" id="done-no"></div>
-        <div class="sub">We received your order and shipping info.<br>You'll get a confirmation by email.</div>
+        <div class="sub" data-es="Hemos recibido tu pedido y tus datos de envío.<br>Recibirás la confirmación por correo.">We received your order and shipping info.<br>You'll get a confirmation by email.</div>
       </div>
     </div>
   </div>
@@ -216,6 +216,43 @@
 
   const MANIFEST_URL = window.location.origin + '/tonconnect-manifest.json';
   let cart = [], tonUI = null, TON_ADDR = 'UQC-reyAFyUoFRZ6jGI51RvsaDF4dsRQIk9PIvUeC-IL3xbb';
+
+  // ---- Language (en / es on checkout) ----
+  const lang = (function(){
+    const u = new URLSearchParams(location.search).get('lang');
+    const s = localStorage.getItem('vibe_lang');
+    return (u === 'es' || (!u && s === 'es')) ? 'es' : 'en';
+  })();
+  localStorage.setItem('vibe_lang', lang);
+  const ES_UI = {
+    confirm: '✅ Ya he pagado – Confirmar pedido',
+    orderNo: 'Pedido n.º ',
+    fillForm: '⚠️ Completa tu nombre, un correo válido, teléfono y la dirección de envío completa.',
+    creatingPaypal: '⏳ Creando el pedido de PayPal...',
+    openingPaypal: '🔗 Abriendo PayPal...',
+    paypalDone: '✅ Completa el pago en PayPal y pulsa Confirmar abajo.',
+    confirming: '⏳ Confirmando...',
+    payDone: '🎉 ¡Pago completado! ¡Gracias!',
+    loadingTon: '⏳ Cargando TON Connect...',
+    connectWallet: '👛 Conecta tu monedero TON...',
+    fetchingRate: '⏳ Obteniendo el tipo de cambio TON...',
+    noRate: '❌ El tipo de cambio TON no está disponible ahora. Usa PayPal o inténtalo en un minuto.',
+    noTonAddr: '❌ La dirección TON no está configurada.',
+    recording: '⏳ Registrando tu pedido...',
+    tonDone: '🎉 ¡Pago TON enviado! ¡Gracias!'
+  };
+
+  function applyCartLang() {
+    if (lang !== 'es') return;
+    document.documentElement.lang = 'es';
+    document.querySelectorAll('[data-es]').forEach(el => { el.innerHTML = el.getAttribute('data-es'); });
+    document.querySelectorAll('[data-es-ph]').forEach(el => { el.setAttribute('placeholder', el.getAttribute('data-es-ph')); });
+  }
+  function L(key, fallback) { return lang === 'es' ? (ES_UI[key] || fallback) : fallback; }
+  function pTitle(p) {
+    if (lang === 'es') return p.title_es || p.title_en || 'Producto';
+    return p.title_en || 'Product';
+  }
 
   function loadCart() { try{return JSON.parse(localStorage.getItem('vibe_cart')||'[]');}catch{return[];} }
   function saveCart() { localStorage.setItem('vibe_cart', JSON.stringify(cart)); }
@@ -242,10 +279,11 @@
 
     cart.forEach((p, i) => {
       const row = document.createElement('div'); row.className = 'item-row';
+      const imgSrc = (p.images && p.images[0]) ? (/^(https?:)?\//.test(p.images[0]) ? p.images[0] : '/images/' + p.images[0]) : '/images/default-placeholder.jpg';
       row.innerHTML = `
-        <img class="item-img" src="${(p.images&&p.images[0])||'/images/default-placeholder.jpg'}" onerror="this.src='/images/default-placeholder.jpg'" />
+        <img class="item-img" src="${imgSrc}" onerror="this.src='/images/default-placeholder.jpg'" />
         <div class="item-details">
-          <div class="item-name">${p.title_en||'Product'}</div>
+          <div class="item-name">${pTitle(p)}</div>
           <div class="item-price">$${Number(p.price_usd||0).toFixed(2)}</div>
         </div>
         <button class="rm-btn" onclick="removeItem(${i})">✕</button>
@@ -312,7 +350,7 @@
       if (!ok && !firstBad) firstBad = el;
     });
     if (firstBad) {
-      setStatus('⚠️ Please fill in name, a valid email, phone and full shipping address.', 'err');
+      setStatus(L('fillForm','⚠️ Please fill in name, a valid email, phone and full shipping address.'), 'err');
       firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
       firstBad.focus({ preventScroll: true });
       tg?.HapticFeedback?.notificationOccurred('error');
@@ -342,7 +380,7 @@
   }
 
   function finishOrder(orderNo) {
-    document.getElementById('done-no').textContent = orderNo ? 'Order No. ' + orderNo : '';
+    document.getElementById('done-no').textContent = orderNo ? L('orderNo','Order No. ') + orderNo : '';
     document.getElementById('cart-card').style.display = 'none';
     document.getElementById('ship-card').style.display = 'none';
     document.getElementById('pay-card').style.display = 'none';
@@ -355,19 +393,19 @@
     const total = getTotal(); if (!total) return;
     if (!validateCheckout()) return;
     document.getElementById('pp-btn').disabled = true;
-    setStatus('⏳ Creating PayPal order...', 'info');
+    setStatus(L('creatingPaypal','⏳ Creating PayPal order...'), 'info');
     try {
       const res = await fetch('/api/paypal/create-order', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({amount_usd:total}) });
       const data = await res.json();
       if (data.error) { setStatus('❌ '+data.error,'err'); document.getElementById('pp-btn').disabled=false; return; }
       const url = data.approveUrl || `https://www.paypal.com/checkoutnow?token=${data.orderId}`;
-      setStatus('🔗 Opening PayPal...', 'info');
+      setStatus(L('openingPaypal','🔗 Opening PayPal...'), 'info');
       tg?.openLink ? tg.openLink(url) : window.open(url,'_blank');
-      setStatus('✅ Complete payment in PayPal, then tap Confirm below.', 'ok');
+      setStatus(L('paypalDone','✅ Complete payment in PayPal, then tap Confirm below.'), 'ok');
       const wrap = document.getElementById('capture-wrap');
       wrap.innerHTML = '';
       const btn = document.createElement('button'); btn.id='capture-btn';
-      btn.textContent = '✅ I paid – Confirm Order';
+      btn.textContent = L('confirm','✅ I paid – Confirm Order');
       btn.onclick = ()=>capturePayPal(data.orderId);
       wrap.appendChild(btn);
     } catch(e) { setStatus('❌ '+e.message,'err'); }
@@ -375,12 +413,12 @@
   }
 
   async function capturePayPal(orderId) {
-    setStatus('⏳ Confirming...','info');
+    setStatus(L('confirming','⏳ Confirming...'),'info');
     try {
       const res = await fetch('/api/paypal/capture-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId, order: buildOrderPayload('paypal', orderId)})});
       const data = await res.json();
       if (data.success) {
-        setStatus('🎉 Payment done! Thank you!','ok');
+        setStatus(L('payDone','🎉 Payment done! Thank you!'),'ok');
         cart=[]; saveCart();
         finishOrder(data.orderNo);
       } else { setStatus('⚠️ Status: '+data.status,'err'); }
@@ -391,7 +429,7 @@
   async function doTON() {
     if (!validateCheckout()) return;
     document.getElementById('ton-btn').disabled = true;
-    setStatus('⏳ Loading TON Connect...','info');
+    setStatus(L('loadingTon','⏳ Loading TON Connect...'),'info');
     try {
       await new Promise((res,rej)=>{ let t=0; const iv=setInterval(()=>{ t++; if(window.TON_CONNECT_UI?.TonConnectUI){clearInterval(iv);res();} if(t>100){clearInterval(iv);rej(new Error('TON UI not loaded'));} },100); });
       if (!tonUI) {
@@ -402,10 +440,10 @@
         const r = await fetch('/api/ton/address').catch(()=>null);
         if (r&&r.ok) { const d=await r.json(); TON_ADDR=d.address||''; }
       }
-      if (!TON_ADDR) { setStatus('❌ TON address not configured.','err'); document.getElementById('ton-btn').disabled=false; return; }
-      if (!tonUI.wallet) { setStatus('👛 Connect your TON wallet...','info'); await tonUI.openModal(); await new Promise((res,rej)=>{let t=0;const iv=setInterval(()=>{t++;if(tonUI.wallet){clearInterval(iv);res();}if(t>600){clearInterval(iv);rej(new Error('No wallet'));}},100);}); }
+      if (!TON_ADDR) { setStatus(L('noTonAddr','❌ TON address not configured.'),'err'); document.getElementById('ton-btn').disabled=false; return; }
+      if (!tonUI.wallet) { setStatus(L('connectWallet','👛 Connect your TON wallet...'),'info'); await tonUI.openModal(); await new Promise((res,rej)=>{let t=0;const iv=setInterval(()=>{t++;if(tonUI.wallet){clearInterval(iv);res();}if(t>600){clearInterval(iv);rej(new Error('No wallet'));}},100);}); }
       const total = getTotal();
-      setStatus('⏳ Fetching live TON rate...','info');
+      setStatus(L('fetchingRate','⏳ Fetching live TON rate...'),'info');
       let rate = 0;
       try {
         const rr = await fetch('/api/ton/rate', { cache: 'no-store' });
@@ -413,7 +451,7 @@
         rate = Number(rd.price_usd || 0);
       } catch (e) { console.error('rate fetch failed', e); }
       if (!rate) {
-        setStatus('❌ TON rate unavailable right now. Please use PayPal or try again in a minute.', 'err');
+        setStatus(L('noRate','❌ TON rate unavailable right now. Please use PayPal or try again in a minute.'), 'err');
         document.getElementById('ton-btn').disabled = false;
         return;
       }
@@ -422,7 +460,7 @@
       setStatus(`💎 Sending ≈${tonAmount.toFixed(3)} TON ($${total.toFixed(2)})...`,'info');
       const tx = await tonUI.sendTransaction({ validUntil:Math.floor(Date.now()/1000)+600, messages:[{address:TON_ADDR,amount:String(nano)}] });
       const txRef = (tx && (tx.boc || tx.bocHash)) ? String(tx.boc).slice(0, 64) : '';
-      setStatus('⏳ Recording your order...','info');
+      setStatus(L('recording','⏳ Recording your order...'),'info');
       let orderNo = '';
       try {
         const r = await fetch('/api/orders', { method:'POST', headers:{'Content-Type':'application/json'},
@@ -430,7 +468,7 @@
         const d = await r.json();
         orderNo = d.orderNo || '';
       } catch(e) { console.error('order submit failed', e); }
-      setStatus('🎉 TON payment sent! Thank you!','ok');
+      setStatus(L('tonDone','🎉 TON payment sent! Thank you!'),'ok');
       cart=[]; saveCart();
       finishOrder(orderNo);
     } catch(e) { setStatus('❌ '+( e.message||String(e)),'err'); }
@@ -440,6 +478,7 @@
   function goBack() { window.history.length>1?window.history.back():window.location.href='/'; }
 
   cart = loadCart();
+  applyCartLang();
   restoreShipInfo();
   render();
   </script>
