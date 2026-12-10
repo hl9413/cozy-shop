@@ -263,6 +263,20 @@
   function saveCart() { localStorage.setItem('vibe_cart', JSON.stringify(cart)); }
   function getTotal() { return cart.reduce((s,p)=>s+Number(p.price_usd||0),0); }
 
+  // Drop items that are no longer in the live catalog (e.g. delisted products)
+  async function pruneCart() {
+    let valid = null;
+    try {
+      const r = await fetch('/products.json', { cache:'no-store' });
+      if (r.ok) { const ps = await r.json(); valid = new Set(ps.map(p => p.id)); }
+    } catch (e) {}
+    if (valid) {
+      const before = cart.length;
+      cart = cart.filter(p => valid.has(p.id));
+      if (cart.length !== before) saveCart();
+    }
+  }
+
   function render() {
     const empty = document.getElementById('empty');
     const cartCard = document.getElementById('cart-card');
@@ -485,7 +499,7 @@
   cart = loadCart();
   applyCartLang();
   restoreShipInfo();
-  render();
+  pruneCart().finally(render);
   </script>
 </body>
 </html>

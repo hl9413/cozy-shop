@@ -280,22 +280,19 @@
   };
 
   const CAT_NAMES = {
-    en: { scarf:'Scarves',shoes:'Shoes',hat:'Hats',accessories:'Accessories',bag:'Bags',top:'Tops',pants:'Pants',socks:'Socks' },
-    zh: { scarf:'围巾',shoes:'鞋子',hat:'帽子',accessories:'饰品',bag:'包包',top:'上衣',pants:'裤子',socks:'袜子' },
-    es: { scarf:'Bufandas',shoes:'Zapatillas',hat:'Gorros',accessories:'Accesorios',bag:'Bolsos',top:'Tops',pants:'Pantalones',socks:'Calcetines' }
+    en: { men_shirt:"Men's Shirts",women_shirt:"Women's Shirts",leggings:'Leggings',denim_bag:'Denim Bags',accessories:'Accessories' },
+    zh: { men_shirt:'男衬衫',women_shirt:'女衬衫',leggings:'紧身裤',denim_bag:'牛仔包',accessories:'小饰品' },
+    es: { men_shirt:'Camisas de hombre',women_shirt:'Camisas de mujer',leggings:'Leggings',denim_bag:'Bolsos de mezclilla',accessories:'Accesorios' }
   };
 
   const SIZE_LABEL = { en:'Free Size', zh:'均码', es:'Talla única' };
 
   const SIZES = {
-    shoes:  ['38','39','40','41','42','43','44','45'],
-    hat:    ['S/M','M/L','L/XL','Free'],
-    pants:  ['XS','S','M','L','XL'],
-    top:    ['XS','S','M','L','XL','XXL'],
-    scarf:  ['Free Size'],
+    men_shirt:   ['S','M','L','XL','XXL'],
+    women_shirt: ['XS','S','M','L','XL'],
+    leggings:    ['XS','S','M','L','XL'],
+    denim_bag:   ['Free Size'],
     accessories: ['Free Size'],
-    bag:    ['Free Size'],
-    socks:  ['36-37','38-39','39-40'],
   };
 
   let product = null, lang = 'en', curIdx = 0, qty = 1, selectedSize = '', minQty = 1;
@@ -336,8 +333,20 @@
     } catch {
       try { const r = await fetch('/products.json'); products = await r.json(); } catch {}
     }
-    product = products.find(p => p.id === pid) || products[0];
+    product = products.find(p => p.id === pid);
     if (product) renderProduct();
+    else {
+      const loading = document.getElementById('loading');
+      const copy = lang === 'es'
+        ? { t:'Producto no disponible', s:'Este producto ya no está a la venta. Explora nuestro catálogo.', b:'Ver productos' }
+        : { t:'Product not available', s:'This item is no longer on sale. Explore our collection.', b:'Browse products' };
+      loading.innerHTML = `<div style="text-align:center;padding:24px">
+        <div style="font-size:52px;margin-bottom:14px">🛍️</div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;margin-bottom:8px">${copy.t}</div>
+        <div style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:22px">${copy.s}</div>
+        <button onclick="goBack()" style="background:linear-gradient(135deg,var(--coral),var(--peach));color:#fff;border:none;border-radius:24px;padding:12px 28px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer">${copy.b}</button>
+      </div>`;
+    }
   }
 
   function renderProduct() {
