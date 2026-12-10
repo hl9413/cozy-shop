@@ -143,6 +143,20 @@
     .pill-mint  { background: rgba(78,205,196,0.12);  color: #2aada5;     border: 1px solid rgba(78,205,196,0.25); }
     .pill-lemon { background: rgba(255,230,109,0.2);  color: #b8960a;     border: 1px solid rgba(255,230,109,0.4); }
 
+    /* Custom-order banner */
+    .custom-banner {
+      display: flex; align-items: center; gap: 9px;
+      margin: 14px 18px 0; padding: 11px 14px;
+      background: linear-gradient(135deg, rgba(78,205,196,0.14), rgba(255,107,107,0.12));
+      border: 1.5px solid rgba(78,205,196,0.35);
+      border-radius: 14px;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px;
+      line-height: 1.45; color: #2a8f88;
+    }
+    .custom-banner .cb-ico { font-size: 22px; flex-shrink: 0; }
+    .custom-banner b { color: var(--coral); }
+    .custom-banner .cb-sub { display: block; font-weight: 700; font-size: 10.5px; color: var(--text-mid); margin-top: 2px; }
+
     /* ── CATEGORIES ── */
     .cats-wrap { padding: 16px 18px 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .cats-wrap::-webkit-scrollbar { display: none; }
@@ -326,6 +340,12 @@
     </div>
   </section>
 
+  <!-- CUSTOM ORDER BANNER -->
+  <div class="custom-banner" id="custom-banner">
+    <span style="font-size:22px">✂️</span>
+    <span id="custom-banner-txt"><b>Custom made-to-order</b> · Your photo, your design · MOQ 500 pcs/style/color — contact seller to discuss</span>
+  </div>
+
   <!-- CATEGORIES -->
   <div class="cats-wrap" id="cats"></div>
 
@@ -386,6 +406,7 @@
       pills: ['👔 Shirts','👖 Leggings','👜 Bags'],
       sec: '✨ All Drops', toast: '🛍️ Added to cart!',
       cartLbl: 'Cart', foot: 'Free worldwide shipping on orders $80+ 🌍',
+      customBanner: '<b>Custom made-to-order</b> · Your photo, your design · MOQ 500 pcs/style/color — contact seller to discuss',
       toggle: '中文', catAll: 'All', items: 'items',
       cats: { men_shirt:"Men's Shirts", women_shirt:"Women's Shirts", leggings:'Leggings', denim_bag:'Denim Bags', accessories:'Accessories' }
     },
@@ -396,6 +417,7 @@
       pills: ['👔 衬衫','👖 紧身裤','👜 包包'],
       sec: '✨ 全部商品', toast: '🛍️ 已加入购物车！',
       cartLbl: '购物车', foot: '满 $80 全球免运费 🌍',
+      customBanner: '<b>支持来样定制</b> · 按您的照片/设计定制 · 500件/款/色起订 — 定制请写信洽谈',
       toggle: 'ES', catAll: '全部', items: '件',
       cats: { men_shirt:'男衬衫', women_shirt:'女衬衫', leggings:'紧身裤', denim_bag:'牛仔包', accessories:'小饰品' }
     },
@@ -406,6 +428,7 @@
       pills: ['👔 Camisas','👖 Leggings','👜 Bolsos'],
       sec: '✨ Todo el catálogo', toast: '🛍️ ¡Añadido al carrito!',
       cartLbl: 'Carrito', foot: 'Envío gratis en pedidos de $80+ 🌍',
+      customBanner: '<b>Hecho a pedido</b> · Su foto, su diseño · Mínimo 500 piezas/estilo/color — contacte al vendedor',
       toggle: 'EN', catAll: 'Todo', items: 'artículos',
       cats: { men_shirt:'Camisas de hombre', women_shirt:'Camisas de mujer', leggings:'Leggings', denim_bag:'Bolsos de mezclilla', accessories:'Accesorios' }
     }
@@ -442,6 +465,7 @@
     document.getElementById('h-title').innerHTML = t.titleHtml;
     document.getElementById('h-sub').textContent = t.sub;
     document.getElementById('h-pills').innerHTML = t.pills.map(p=>`<span class="pill pill-coral">${p}</span>`).join('');
+    document.getElementById('custom-banner-txt').innerHTML = t.customBanner;
     document.getElementById('sec-title').textContent = t.sec;
     document.getElementById('foot-txt').textContent = t.foot;
     document.getElementById('fab-lbl').textContent = t.cartLbl;

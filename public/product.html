@@ -402,10 +402,10 @@
       const note = document.getElementById('min-qty-note');
       if (note) {
         note.textContent = lang === 'zh'
-          ? `📦 最低购买数量：${product.min_qty} 双`
+          ? `📦 最低起订：${product.min_qty} 件`
           : lang === 'es'
-            ? `📦 Pedido mínimo: ${product.min_qty} pares`
-            : `📦 Minimum order: ${product.min_qty} pairs`;
+            ? `📦 Pedido mínimo: ${product.min_qty} piezas`
+            : `📦 Minimum order: ${product.min_qty} pcs`;
       }
     }
 
