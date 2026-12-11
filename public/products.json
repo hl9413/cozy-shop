@@ -286,5 +286,32 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p45",
+    "category": "women_shirt",
+    "tag": "hot",
+    "title_en": "Women's Western Floral Embroidered Cowgirl Shirt",
+    "title_zh": "女士西部牛仔白花刺绣骑士衬衫",
+    "title_es": "Camisa vaquera femenina bordada con flores blancas",
+    "price_usd": 6.8,
+    "description_en": "Navy western cowgirl shirt with cream floral embroidery cascading down the front and across the back. Turn-down collar, pearl snap buttons, long sleeves — the classic rodeo shirt worn with a cowboy hat. Shown front & back — swipe images to view. 【Custom made-to-order】We can make this shirt to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "藏青色西部女骑士衬衫，米白花朵刺绣从前襟延伸至后背。翻领、珍珠扣、长袖——搭配牛仔帽的牛仔竞技经典款。正背面展示——滑动查看。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Camisa vaquera femenina azul marino con bordado floral color crema que baja por el frente y cruza la espalda. Cuello de solapa, botones perla, manga larga — la camisa clásica de rodeo con sombrero vaquero. Frente y espalda — deslice para ver. 【Hecho a pedido】Podemos confeccionar esta camisa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p45_1.jpg",
+      "p45_2.jpg",
+      "p45_3.jpg",
+      "p45_4.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
