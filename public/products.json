@@ -142,5 +142,35 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p40",
+    "category": "men_shirt",
+    "tag": "hot",
+    "title_en": "Men's Western Cowboy Embroidered Shirt (7 Colors)",
+    "title_zh": "男士西部牛仔刺绣衬衫（7色可选）",
+    "title_es": "Camisa vaquera occidental bordada para hombre (7 colores)",
+    "price_usd": 4.2,
+    "description_en": "Classic American western cowboy shirt with contrast yoke and white scroll embroidery. Available in 7 colors (burgundy, navy, black, tan & more) — swipe images to choose. Short sleeve, turn-down collar, worn at rodeos and calf-roping events. 【Custom made-to-order】We can make this shirt to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "经典美式西部牛仔衬衫，撞色肩部拼接+白色卷草刺绣。7色可选（酒红、藏青、黑、棕米等）——滑动图片选色。短袖翻领，套牛大赛/牛仔竞技穿着。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Camisa vaquera occidental clásica con yunque contrastante y bordado de arabescos blancos. Disponible en 7 colores (burdeos, azul marino, negro, canela y más) — deslice las imágenes para elegir. Manga corta, cuello de solapa, ideal para rodeos. 【Hecho a pedido】Podemos confeccionar esta camisa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p40_1.jpg",
+      "p40_2.jpg",
+      "p40_3.jpg",
+      "p40_4.jpg",
+      "p40_5.jpg",
+      "p40_6.jpg",
+      "p40_7.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
