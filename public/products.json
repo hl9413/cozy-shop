@@ -313,5 +313,32 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p46",
+    "category": "women_shirt",
+    "tag": "hot",
+    "title_en": "Women's Western Rodeo Pearl-Snap Embroidered Shirt",
+    "title_zh": "女士西部牛仔珍珠扣刺绣骑士衬衫",
+    "title_es": "Camisa vaquera femenina bordada con broches perla para rodeo",
+    "price_usd": 7.9,
+    "description_en": "Authentic women's western rodeo shirt in caramel brown with black-and-cream embroidered yoke, collar, cuffs and pearl snap buttons. Fitted silhouette with contrast piping — the classic shirt worn by cowgirls at calf-roping and rodeo events. Cotton blend, long sleeve. Shown front & back — swipe images to view. 【Custom made-to-order】We can make this shirt to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "正宗女士西部牛仔竞技衬衫，焦糖橙配黑米色刺绣育克、领口、袖口，珍珠按扣。修身版型撞色滚边——女牛仔套牛大赛/rodeo 经典穿着。棉质混纺长袖。正背面展示——滑动查看。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Camisa vaquera de rodeo auténtica para mujer en color caramelo con yunque, cuello y puños bordados en negro y crema y broches perla. Silueta entallada con ribetes contrastantes — la camisa clásica de las cowgirls en competiciones de lazos y rodeos. Mezcla de algodón, manga larga. Frente y espalda — deslice para ver. 【Hecho a pedido】Podemos confeccionar esta camisa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p46_1.jpg",
+      "p46_2.jpg",
+      "p46_3.jpg",
+      "p46_4.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
