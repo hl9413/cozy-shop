@@ -369,5 +369,34 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p48",
+    "category": "women_shirt",
+    "tag": "hot",
+    "title_en": "Women's Western Rodeo Short Sleeve Shirt (6 Prints)",
+    "title_zh": "女士西部牛仔竞技短袖衬衫（6种图案可选）",
+    "title_es": "Camisa vaquera occidental de manga corta para mujer (6 estampados)",
+    "price_usd": 5.9,
+    "description_en": "Western rodeo short sleeve shirt with turn-down collar and pearl snap buttons. 6 prints to choose from: sky-blue cowboy riding & roping scene, white cowboy boots & stars, red with black yoke white floral embroidery, brown tooled-leather & turquoise print, red cowboy riding scene, and cream rodeo print — swipe images to choose. Cotton blend, worn with a cowboy hat and turquoise jewelry, perfect for rodeo competitions, country festivals and western events. 【Custom made-to-order】We can make this shirt to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "西部牛仔竞技风短袖衬衫，翻领配珍珠按扣。6种图案可选：浅蓝骑马套牛场景、白底牛仔靴星星、红色黑育克白色花卉刺绣、棕色皮革压花配绿松石、红色骑马场景、米白竞技印花——滑动图片选款。棉质混纺，搭配牛仔帽与绿松石饰品，适合套牛比赛、乡村音乐节与西部主题活动。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Camisa occidental de rodeo con manga corta, cuello de solapa y botones perla. 6 estampados para elegir: escena vaquera azul cielo lazo y caballo, botas vaqueras y estrellas blanco, rojo con yugo negro y bordado floral blanco, cuero grabado marrón con turquesa, escena vaquera roja y estampado rodeo crema — deslice para elegir. Mezcla de algodón, ideal para competencias de rodeo, festivales country y eventos western. 【Hecho a pedido】Podemos confeccionar esta camisa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p48_1.jpg",
+      "p48_2.jpg",
+      "p48_3.jpg",
+      "p48_4.jpg",
+      "p48_5.jpg",
+      "p48_6.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]

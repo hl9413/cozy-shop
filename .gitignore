@@ -8,3 +8,5 @@ dist/
 *.log
 .cart_script_check.js
 __pycache__/
+.backup/
+tmpfetch/
