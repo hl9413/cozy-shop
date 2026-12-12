@@ -340,5 +340,34 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p47",
+    "category": "women_shirt",
+    "tag": "hot",
+    "title_en": "Women's Western Aztec Geometric Embroidered Blouse (6 Colors)",
+    "title_zh": "女士西部阿兹特克几何刺绣衬衫（6色可选）",
+    "title_es": "Blusa vaquera femenina bordada con geometría azteca (6 colores)",
+    "price_usd": 6.5,
+    "description_en": "Western boho blouse with bold Aztec geometric embroidery cascading down the front, across the shoulders and cuffs. Turn-down collar, button front, rolled long sleeves. Available in 6 colors (white, grey-blue, burgundy, cream, sage, navy) — swipe images to choose. Cotton blend, worn with turquoise jewelry for rodeo and country events. 【Custom made-to-order】We can make this blouse to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "西部波希米亚风女衬衫，前襟、双肩、袖口大面积阿兹特克几何刺绣。翻领单排扣、可卷长袖。6色可选（白、灰蓝、酒红、米白、灰绿、藏青）——滑动图片选色。棉质混纺，配绿松石饰品，适合牛仔竞技与乡村活动。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Blusa boho occidental con llamativo bordado geométrico azteca que baja por el frente, hombros y puños. Cuello de solapa, botones frontales, mangas largas arremangadas. 6 colores (blanco, azul grisáceo, burdeos, crema, salvia, azul marino) — deslice para elegir. Mezcla de algodón, ideal para rodeos. 【Hecho a pedido】Podemos confeccionar esta blusa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p47_1.jpg",
+      "p47_2.jpg",
+      "p47_3.jpg",
+      "p47_4.jpg",
+      "p47_5.jpg",
+      "p47_6.jpg"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
