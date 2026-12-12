@@ -398,5 +398,59 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p49",
+    "category": "men_shirt",
+    "tag": "hot",
+    "title_en": "Men's Western Floral Embroidered Short Sleeve Shirt (4 Colors)",
+    "title_zh": "男士西部花卉刺绣短袖衬衫（4色可选）",
+    "title_es": "Camisa occidental de manga corta con bordado floral para hombre (4 colores)",
+    "price_usd": 6.5,
+    "description_en": "Western rodeo short sleeve shirt for men with ornate floral and scroll embroidery across the chest, shoulders and collar. Turn-down collar, button front, lightweight breathable fabric. 4 colors: burgundy, navy, white and black — swipe images to choose. Styled with a cowboy hat and tooled leather belt for rodeos, country concerts and western events. 【Custom made-to-order】We can make this shirt to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "男士西部牛仔竞技短袖衬衫，胸前、双肩与领口大面积花卉藤蔓刺绣。翻领单排扣，轻薄透气面料。4色可选：酒红、藏青、白色、黑色——滑动图片选色。搭配牛仔帽与雕花皮带，适合套牛比赛、乡村音乐会与西部主题活动。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Camisa occidental de rodeo con manga corta para hombre, con bordado floral y enrollado en pecho, hombros y cuello. Cuello de solapa, botones frontales, tejido ligero y transpirable. 4 colores: burdeos, azul marino, blanco y negro — deslice para elegir. Ideal para rodeos, conciertos country y eventos western. 【Hecho a pedido】Podemos confeccionar esta camisa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p49_1.jpg",
+      "p49_2.jpg",
+      "p49_3.jpg",
+      "p49_4.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
+  },
+  {
+    "id": "p50",
+    "category": "men_shirt",
+    "tag": "hot",
+    "title_en": "Men's Western Scroll Embroidery Short Sleeve Shirt (4 Colors)",
+    "title_zh": "男士西部卷草刺绣短袖衬衫（4色可选）",
+    "title_es": "Camisa occidental de manga corta con bordado de volutas para hombre (4 colores)",
+    "price_usd": 6.5,
+    "description_en": "Classic western short sleeve shirt for men with elegant scroll filigree embroidery on both chest panels, turn-down collar and black button front. 4 embroidery colors: green, brown, navy and black on white body — swipe images to choose. Lightweight cotton blend, perfect for rodeo, country dancing and summerwestern events. 【Custom made-to-order】We can make this shirt to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "经典西部牛仔短袖衬衫，双胸精致卷草纹刺绣，翻领配黑色单排扣。4种绣线颜色：绿、棕、藏青、黑色配白色衣身——滑动图片选色。轻质棉混纺，适合套牛比赛、乡村舞会与夏季西部活动。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Camisa occidental clásica de manga corta para hombre con elegante bordado de volutas en el pecho, cuello de solapa y botones negros. 4 colores de bordado: verde, marrón, azul marino y negro sobre cuerpo blanco — deslice para elegir. Ideal para rodeos, bailes country y eventos western de verano. 【Hecho a pedido】Podemos confeccionar esta camisa según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p50_1.jpg",
+      "p50_2.jpg",
+      "p50_3.jpg",
+      "p50_4.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
