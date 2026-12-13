@@ -806,5 +806,38 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p64",
+    "category": "leggings",
+    "tag": "hot",
+    "title_en": "Women's Boho Print Harem Pants – Elastic Waist Tapered Joggers (10 Prints)",
+    "title_zh": "女士波希米亚印花哈伦裤 松紧腰束脚灯笼裤（10种花色可选）",
+    "title_es": "Pantalón harén bohemio para mujer con cintura elástica y tobillo ajustado (10 estampados)",
+    "price_usd": 6.5,
+    "description_en": "Breezy bohemian harem pants with a smocked elastic waist, drawstring and tapered ankle cuffs — relaxed, flowy and perfect for hot weather. 10 prints to choose from: black floral chrysanthemum, green leaf, colorful ink splash, hibiscus flower, navy botanical, blue rose, indigo marble wash, black-and-white ink, orange lily and teal tribal patchwork — swipe images to choose. Lightweight silky rayon blend, ideal for beach holidays, summer festivals, yoga, lounging and everyday boho style. Sizes S–XXL. 【Custom made-to-order】We can make this pants to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "飘逸波希米亚哈伦裤，松紧褶皱腰头配抽绳、束脚收口设计——宽松垂坠，炎热天气穿着舒适。10种花色可选：黑底菊花花卉、绿叶、彩色泼墨、木槿花、藏青植物、蓝玫瑰、靛蓝水墨晕染、黑白水墨、橙色百合、蓝绿民族拼布——滑动图片选款。轻薄冰丝人棉混纺，适合海滩度假、夏季音乐节、瑜伽、居家与日常波希米亚造型。尺码 S–XXL。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Pantalón harén bohemio ligero con cintura elástica fruncida, cordón y puños ajustados en el tobillo — holgado y fluido, ideal para el calor. 10 estampados para elegir: crisantemo floral negro, hoja verde, salpicadura de tinta, hibisco, botánico azul marino, rosa azul, lavado mármol índigo, tinta blanco y negro, lirio naranja y patchwork tribal turquesa — deslice para elegir. Mezcla de viscosa sedosa ligera, ideal para playa, festivales de verano, yoga y estilo boho diario. Tallas S–XXL. 【Hecho a pedido】Podemos confeccionar este pantalón según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p64_1.jpg",
+      "p64_2.jpg",
+      "p64_3.jpg",
+      "p64_4.jpg",
+      "p64_5.jpg",
+      "p64_6.jpg",
+      "p64_7.jpg",
+      "p64_8.jpg",
+      "p64_9.jpg",
+      "p64_10.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
