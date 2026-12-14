@@ -841,34 +841,6 @@
     "contact_required": true
   },
   {
-    "id": "p65",
-    "category": "leggings",
-    "tag": "hot",
-    "title_en": "Women's Thai Elephant Print Wide-Leg Pants – Boho Ethnic Palazzo Trousers (9 Prints)",
-    "title_zh": "女士泰国大象印花阔腿裤 波希米亚民族风垂感长裤（9色可选）",
-    "title_es": "Pantalón palazo étnico bohemio con estampado de elefante tailandés para mujer (9 estampados)",
-    "price_usd": 6.9,
-    "description_en": "Flowy Thai-elephant print palazzo pants with an all-around elastic smocked waist and adjustable drawstring — wide legs, lightweight and endlessly wearable. 9 ethnic prints to choose from: turquoise elephant mandala, red-black elephant rose, black-white elephant totem, orange geometric elephant, black-white tribal, black-gold diamond elephant, blue paisley, white-blue mandala and blue geometric elephant — swipe images to choose. Silky lightweight rayon, perfect for beach holidays, festivals, yoga, travel and everyday boho style. One size fits most (US 4-14, 80-150 lbs). 【Custom made-to-order】We can make this pants to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
-    "description_zh": "飘逸泰国大象印花阔腿裤，松紧褶皱腰头配可调抽绳——阔腿垂坠、轻薄好穿。9种民族花色可选：绿松石大象曼陀罗、红黑大象玫瑰、黑白大象图腾、橙色几何大象、黑白部落图腾、黑金菱形大象、蓝色佩斯利、白蓝曼陀罗、蓝色几何大象——滑动图片选款。轻薄冰丝人棉，适合海滩度假、音乐节、瑜伽、旅行与日常波希米亚造型。均码（适合80-150斤）。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
-    "description_es": "Pantalón palazo con estampado de elefante tailandés, cintura elástica fruncida y cordón ajustable — pierna amplia, ligero y cómodo. 9 estampados étnicos: mandala de elefante turquesa, elefante rosa rojo-negro, tótem de elefante blanco-negro, elefante geométrico naranja, tribal blanco-negro, elefante rombo negro-dorado, paisley azul, mandala blanco-azul y elefante geométrico azul — deslice para elegir. Viscosa sedosa ligera, ideal para playa, festivales, yoga, viajes y estilo boho diario. Talla única (80-150 lbs). 【Hecho a pedido】Podemos confeccionar este pantalón según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
-    "images": [
-      "p65_1.jpg",
-      "p65_2.jpg",
-      "p65_3.jpg",
-      "p65_4.jpg",
-      "p65_5.jpg",
-      "p65_6.jpg",
-      "p65_7.jpg",
-      "p65_8.jpg",
-      "p65_9.jpg"
-    ],
-    "sizes": [
-      "One Size"
-    ],
-    "min_qty": 500,
-    "contact_required": true
-  },
-  {
     "id": "p66",
     "category": "leggings",
     "tag": "hot",
@@ -967,29 +939,6 @@
       "L",
       "XL",
       "XXL"
-    ],
-    "min_qty": 500,
-    "contact_required": true
-  },
-  {
-    "id": "p70",
-    "category": "leggings",
-    "tag": "hot",
-    "title_en": "Women's Thai Elephant Print Shorts – Boho Ethnic Wide-Leg Beach Shorts",
-    "title_zh": "女士泰国大象印花短裤 民族风宽松阔腿沙滩裤",
-    "title_es": "Pantalón corto étnico con estampado de elefante tailandés para mujer",
-    "price_usd": 6.5,
-    "description_en": "Breezy Thai-elephant print shorts with an elastic waist and wide, relaxed legs — lightweight and cool for beach days and summer. 9 ethnic prints to choose from — swipe the images to choose. Silky lightweight rayon, one size fits most. 【Custom made-to-order】We can make this pants to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
-    "description_zh": "飘逸泰国大象印花短裤，松紧腰头、阔腿宽松——轻薄凉爽，适合海滩与夏天。9种民族花色可选，滑动图片选款。轻薄冰丝人棉，均码。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
-    "description_es": "Pantalón corto con estampado de elefante tailandés, cintura elástica y pierna ancha relajada. Ligero y fresco para playa. 9 estampados: deslice para elegir. Talla única. 【Hecho a pedido】Podemos confeccionar este pantalón según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
-    "images": [
-      "p70_1.jpg",
-      "p70_2.jpg",
-      "p70_3.jpg",
-      "p70_4.jpg"
-    ],
-    "sizes": [
-      "One Size"
     ],
     "min_qty": 500,
     "contact_required": true
