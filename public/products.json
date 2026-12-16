@@ -1027,5 +1027,59 @@
     ],
     "min_qty": 500,
     "contact_required": true
+  },
+  {
+    "id": "p93",
+    "category": "leggings",
+    "tag": "hot",
+    "title_en": "Women's Bohemian Peacock-Eye Mandala Print Wide-Leg Pants – Vibrant Geometric Vacation Trousers",
+    "title_zh": "女士波西米亚孔雀眼曼陀罗印花阔腿裤 鲜艳几何度假长裤",
+    "title_es": "Pantalón wide leg con estampado mandala ojo de pavo real bohemio – Pantalón vacacional geométrico vibrante para mujer",
+    "price_usd": 24.9,
+    "description_en": "Make a statement in these vibrant bohemian wide-leg pants, covered in an all-over peacock-eye mandala print in fiery orange, turquoise and emerald. The elastic waist and flowing palazzo legs keep you comfortable and free-moving, perfect for beach holidays, festivals and standout everyday style. Lightweight breathable fabric with a bold geometric pattern inspired by global boho art. 【Custom made-to-order】【Custom made-to-order】We can make this pants to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "穿上这款鲜艳的波西米亚阔腿裤吸睛全场——满身孔雀眼曼陀罗印花，橘红、蓝绿、翠绿撞色大胆。松紧腰头配阔腿垂坠版型，舒适自在、行走生风，适合海边度假、音乐节与个性日常。轻薄透气面料，几何图案充满异域波西米亚艺术感。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Destaca con estos pantalones wide leg bohemios de estampado mandala ojo de pavo real en naranja, turquesa y esmeralda. Cintura elástica y pierna amplia fluida, cómodos y perfectos para vacaciones en la playa, festivales y estilo diario. Te ligera transpirable con patrón geométrico de arte boho global. 【Hecho a pedido】Podemos confeccionar este pantalón según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p93_1.jpg",
+      "p93_2.jpg",
+      "p93_3.jpg",
+      "p93_4.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
+  },
+  {
+    "id": "p94",
+    "category": "leggings",
+    "tag": "hot",
+    "title_en": "Women's Tribal Geometric Print Denim Wide-Leg Trousers – Aztec Mandala & Paisley Embroidered Look Pants",
+    "title_zh": "女士部落几何印花牛仔阔腿裤 阿兹特克曼陀罗腰果花民族长裤",
+    "title_es": "Pantalón vaquero wide leg con estampado tribal geométrico – Pantalón look bordado mandala azteca y paisley para mujer",
+    "price_usd": 39.9,
+    "description_en": "Bold tribal-geometric denim wide-leg pants featuring an intricate all-over print of mandala medallions, Aztec tribal masks, paisley swirls and diamond motifs. The structured denim and relaxed straight-leg cut bring an edgy bohemian attitude, ideal for festivals, travel and statement street style. Each pair showcases rich ethnic geometric artistry. 【Custom made-to-order】【Custom made-to-order】We can make this pants to order from your own photos/design. Bulk MOQ: 500 pcs per style per color. For custom & wholesale orders, please contact the seller to discuss.",
+    "description_zh": "个性部落几何印花牛仔阔腿裤，满印精细图案——曼陀罗圆环、阿兹特克图腾面具、佩斯利腰果花与菱形纹样交织。挺括牛仔配宽松直筒版型，自带前卫波西米亚气场，适合音乐节、旅行与吸睛街头造型。每一条都是浓郁的民族几何艺术。 【来样定制】可按您提供的照片/设计来样定制。大货起订：一个款式一个颜色 500 件起订。定制与批发请写信洽谈（联系卖家）。",
+    "description_es": "Pantalón vaquero wide leg de estampado tribal geométrico con medallones mandala, máscaras aztecas, espirales paisley y motivos diamantinos. Denim estructurado y corte recto relajado con actitud bohemia atrevida, ideal para festivales, viajes y estilo urbano. 【Hecho a pedido】Podemos confeccionar este pantalón según sus fotos o diseño. Pedido mínimo: 500 piezas por estilo y por color. Para pedidos personalizados y al por mayor, contacte al vendedor.",
+    "images": [
+      "p94_1.jpg",
+      "p94_2.jpg",
+      "p94_3.jpg",
+      "p94_4.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "min_qty": 500,
+    "contact_required": true
   }
 ]
