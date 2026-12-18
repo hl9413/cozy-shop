@@ -150,6 +150,16 @@
     }
     .feat span { font-size: 14px; }
 
+    .contact-bar {
+      text-align: center; padding: 20px 18px 90px;
+      font-size: 12px; font-weight: 600; color: var(--mid);
+    }
+    .contact-bar a {
+      color: var(--coral); text-decoration: none; font-weight: 800;
+      border-bottom: 1px dashed rgba(255,107,107,0.5);
+    }
+    .contact-bar a:hover { color: var(--peach); }
+
     /* ── BOTTOM BAR ── */
     .bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
@@ -252,6 +262,8 @@
         <div class="feat"><span>↩️</span> 30-day returns</div>
         <div class="feat"><span>✅</span> Authentic</div>
       </div>
+
+      <div class="contact-bar"><span id="contact-lbl">Contact</span>: <a href="mailto:a1914653652@gmail.com">a1914653652@gmail.com</a></div>
     </div>
   </div>
 
@@ -274,9 +286,9 @@
   if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#FFF5F0'); tg.setBackgroundColor?.('#FFF5F0'); }
 
   const T = {
-    en: { about:'About this item', size:'Select Size', add:'Add to Cart', toast:'🛍️ Added to cart!', loading:'Loading...' },
-    zh: { about:'商品详情', size:'选择尺码', add:'加入购物车', toast:'🛍️ 已加入购物车！', loading:'加载中...' },
-    es: { about:'Descripción del producto', size:'Elige tu talla', add:'Añadir al carrito', toast:'🛍️ ¡Añadido al carrito!', loading:'Cargando...' }
+    en: { about:'About this item', size:'Select Size', add:'Add to Cart', toast:'🛍️ Added to cart!', loading:'Loading...', contact:'Contact' },
+    zh: { about:'商品详情', size:'选择尺码', add:'加入购物车', toast:'🛍️ 已加入购物车！', loading:'加载中...', contact:'联系我们' },
+    es: { about:'Descripción del producto', size:'Elige tu talla', add:'Añadir al carrito', toast:'🛍️ ¡Añadido al carrito!', loading:'Cargando...', contact:'Contacto' }
   };
 
   const CAT_NAMES = {
@@ -365,6 +377,7 @@
     document.getElementById('desc-txt').textContent = pDesc(product);
     document.getElementById('size-title').textContent = t.size;
     document.getElementById('add-btn-txt').textContent = t.add;
+    document.getElementById('contact-lbl').textContent = t.contact;
 
     // Tag
     if (product.tag) {

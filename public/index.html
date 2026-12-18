@@ -295,10 +295,19 @@
 
     /* ── FOOTER ── */
     .foot {
-      text-align: center; padding: 16px 18px;
+      text-align: center; padding: 16px 18px 6px;
       font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
       color: rgba(45,45,45,0.3); text-transform: uppercase;
     }
+    .contact-bar {
+      text-align: center; padding: 4px 18px 24px;
+      font-size: 12px; font-weight: 600; color: var(--mid);
+    }
+    .contact-bar a {
+      color: var(--coral); text-decoration: none; font-weight: 800;
+      border-bottom: 1px dashed rgba(255,107,107,0.5);
+    }
+    .contact-bar a:hover { color: var(--peach); }
 
     /* Entry animation for cards */
     .card { opacity: 0; animation: card-in 0.4s ease forwards; }
@@ -367,6 +376,7 @@
   <div class="grid" id="grid"></div>
 
   <div class="foot" id="foot-txt">Free worldwide shipping on orders $80+ 🌍</div>
+  <div class="contact-bar"><span id="contact-lbl">Contact</span>: <a href="mailto:a1914653652@gmail.com">a1914653652@gmail.com</a></div>
 
   <!-- FAB -->
   <button id="fab" onclick="goCart()">
@@ -405,7 +415,7 @@
       sub: 'Shirts, leggings, denim bags & accessories — factory-direct styles at honest prices.',
       pills: ['👔 Shirts','👖 Leggings','👜 Bags'],
       sec: '✨ All Drops', toast: '🛍️ Added to cart!',
-      cartLbl: 'Cart', foot: 'Free worldwide shipping on orders $80+ 🌍',
+      cartLbl: 'Cart', foot: 'Free worldwide shipping on orders $80+ 🌍', contact: 'Contact',
       customBanner: '<b>Custom made-to-order</b> · Your photo, your design · MOQ 500 pcs/style/color — contact seller to discuss',
       toggle: '中文', catAll: 'All', items: 'items',
       cats: { men_shirt:"Men's Shirts", women_shirt:"Women's Shirts", leggings:'Leggings', denim_bag:'Denim Bags', accessories:'Accessories' }
@@ -416,7 +426,7 @@
       sub: '男衬衫、女衬衫、紧身裤、牛仔包、小饰品——工厂直供，实在好价。',
       pills: ['👔 衬衫','👖 紧身裤','👜 包包'],
       sec: '✨ 全部商品', toast: '🛍️ 已加入购物车！',
-      cartLbl: '购物车', foot: '满 $80 全球免运费 🌍',
+      cartLbl: '购物车', foot: '满 $80 全球免运费 🌍', contact: '联系我们',
       customBanner: '<b>支持来样定制</b> · 按您的照片/设计定制 · 500件/款/色起订 — 定制请写信洽谈',
       toggle: 'ES', catAll: '全部', items: '件',
       cats: { men_shirt:'男衬衫', women_shirt:'女衬衫', leggings:'紧身裤', denim_bag:'牛仔包', accessories:'小饰品' }
@@ -427,7 +437,7 @@
       sub: 'Camisas, leggings, bolsos de mezclilla y accesorios — estilos directos de fábrica a precios justos.',
       pills: ['👔 Camisas','👖 Leggings','👜 Bolsos'],
       sec: '✨ Todo el catálogo', toast: '🛍️ ¡Añadido al carrito!',
-      cartLbl: 'Carrito', foot: 'Envío gratis en pedidos de $80+ 🌍',
+      cartLbl: 'Carrito', foot: 'Envío gratis en pedidos de $80+ 🌍', contact: 'Contacto',
       customBanner: '<b>Hecho a pedido</b> · Su foto, su diseño · Mínimo 500 piezas/estilo/color — contacte al vendedor',
       toggle: 'EN', catAll: 'Todo', items: 'artículos',
       cats: { men_shirt:'Camisas de hombre', women_shirt:'Camisas de mujer', leggings:'Leggings', denim_bag:'Bolsos de mezclilla', accessories:'Accesorios' }
@@ -468,6 +478,7 @@
     document.getElementById('custom-banner-txt').innerHTML = t.customBanner;
     document.getElementById('sec-title').textContent = t.sec;
     document.getElementById('foot-txt').textContent = t.foot;
+    document.getElementById('contact-lbl').textContent = t.contact;
     document.getElementById('fab-lbl').textContent = t.cartLbl;
     document.getElementById('sec-count').textContent = shown.length + ' ' + t.items;
   }

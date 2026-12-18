@@ -115,6 +115,16 @@
     .success-box .ono { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 15px; color: var(--coral); margin-top: 6px; letter-spacing: 0.04em; }
     .success-box .sub { font-size: 12px; color: var(--mid); margin-top: 6px; line-height: 1.6; }
 
+    .contact-bar {
+      text-align: center; padding: 18px 18px 30px;
+      font-size: 12px; font-weight: 600; color: var(--mid);
+    }
+    .contact-bar a {
+      color: var(--coral); text-decoration: none; font-weight: 800;
+      border-bottom: 1px dashed rgba(255,107,107,0.5);
+    }
+    .contact-bar a:hover { color: var(--peach); }
+
     /* Empty state */
     #empty { text-align: center; padding: 48px 24px; display: none; }
     .empty-emoji { font-size: 56px; margin-bottom: 12px; }
@@ -209,6 +219,8 @@
       </div>
     </div>
   </div>
+
+  <div class="contact-bar"><span data-es="Contacto">Contact</span>: <a href="mailto:a1914653652@gmail.com">a1914653652@gmail.com</a></div>
 
   <script>
   const tg = window.Telegram?.WebApp;
