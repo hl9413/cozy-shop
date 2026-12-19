@@ -42,6 +42,12 @@
       cursor: pointer; white-space: nowrap;
     }
 
+    /* ── MAIN NAV ── */
+    .main-nav { display: flex; background: #fff; border-bottom: 1px solid rgba(255,107,107,0.12); overflow-x: auto; }
+    .main-nav a { flex: 1; min-width: 66px; text-align: center; padding: 9px 3px; text-decoration: none; color: var(--mid); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .main-nav a.active { color: var(--coral); border-bottom-color: var(--coral); }
+    .main-nav a .ic { display: block; font-size: 14px; margin-bottom: 1px; }
+
     /* ── MAIN IMAGE CAROUSEL ── */
     .main-car-wrap { position: relative; background: #FFFFFF; border-bottom: 1px solid #f0f0f0; }
     .main-car { overflow: hidden; aspect-ratio: 4/3; }
@@ -218,6 +224,13 @@
     <button class="header-cart" onclick="goCart()">🛍️ <span id="cart-n">0</span></button>
   </header>
 
+  <nav class="main-nav">
+    <a href="/" id="nav-home">🏠<span class="ic"></span>HOME</a>
+    <a href="/#cats" class="active" id="nav-shop">🛍️<span class="ic"></span>SHOP</a>
+    <a href="/wholesale.html" id="nav-whole">🏢<span class="ic"></span>WHOLESALE</a>
+    <a href="/contact.html" id="nav-contact">📧<span class="ic"></span>CONTACT</a>
+  </nav>
+
   <div id="loading">⏳ Loading...</div>
 
   <div id="content">
@@ -286,9 +299,9 @@
   if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('#FFF5F0'); tg.setBackgroundColor?.('#FFF5F0'); }
 
   const T = {
-    en: { about:'About this item', size:'Select Size', add:'Add to Cart', toast:'🛍️ Added to cart!', loading:'Loading...', contact:'Contact' },
-    zh: { about:'商品详情', size:'选择尺码', add:'加入购物车', toast:'🛍️ 已加入购物车！', loading:'加载中...', contact:'联系我们' },
-    es: { about:'Descripción del producto', size:'Elige tu talla', add:'Añadir al carrito', toast:'🛍️ ¡Añadido al carrito!', loading:'Cargando...', contact:'Contacto' }
+    en: { about:'About this item', size:'Select Size', add:'Add to Cart', toast:'🛍️ Added to cart!', loading:'Loading...', contact:'Contact', nav:['🏠<span class="ic"></span>HOME','🛍️<span class="ic"></span>SHOP','🏢<span class="ic"></span>WHOLESALE','📧<span class="ic"></span>CONTACT'] },
+    zh: { about:'商品详情', size:'选择尺码', add:'加入购物车', toast:'🛍️ 已加入购物车！', loading:'加载中...', contact:'联系我们', nav:['🏠<span class="ic"></span>首页','🛍️<span class="ic"></span>商店','🏢<span class="ic"></span>批发','📧<span class="ic"></span>联系'] },
+    es: { about:'Descripción del producto', size:'Elige tu talla', add:'Añadir al carrito', toast:'🛍️ ¡Añadido al carrito!', loading:'Cargando...', contact:'Contacto', nav:['🏠<span class="ic"></span>INICIO','🛍️<span class="ic"></span>TIENDA','🏢<span class="ic"></span>MAYOREO','📧<span class="ic"></span>CONTACTO'] }
   };
 
   const CAT_NAMES = {
@@ -369,6 +382,7 @@
 
     const name = pName(product);
     document.documentElement.lang = lang === 'zh' ? 'zh' : lang;
+    if (t.nav) ['nav-home','nav-shop','nav-whole','nav-contact'].forEach((id,i)=>{ document.getElementById(id).innerHTML = t.nav[i]; });
     document.getElementById('h-title').textContent = name;
     document.getElementById('info-cat').textContent = catNames[product.category] || product.category || '';
     document.getElementById('info-name').textContent = name;

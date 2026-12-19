@@ -79,9 +79,19 @@ export default {
       return await handleCreateOrder(request, env, ctx);
     }
 
+    // Wholesale inquiry: B2B customer application -> D1 + Telegram notify
+    if (url.pathname === '/api/wholesale-inquiries' && request.method === 'POST') {
+      return await handleWholesaleInquiry(request, env);
+    }
+
     // Admin: list recent orders
     if (url.pathname === '/api/admin/orders' && request.method === 'GET') {
       return await handleAdminOrders(request, env, url);
+    }
+
+    // Admin: list wholesale inquiries (B2B lead database)
+    if (url.pathname === '/api/admin/wholesale' && request.method === 'GET') {
+      return await handleAdminWholesale(request, env, url);
     }
 
     // Admin: discover Telegram chat ids that recently messaged the bot
@@ -441,6 +451,119 @@ async function handleCreateOrder(request: Request, env: Env, ctx: ExecutionConte
   }
 }
 
+// ---------- Wholesale inquiry ----------
+interface WholesaleInquiry {
+  id: string;
+  business_name: string;
+  contact_person: string;
+  country: string;
+  email: string;
+  whatsapp: string;
+  website: string;
+  products: string;
+  quantity: string;
+  message: string;
+  status: string;
+  created_at: string;
+}
+
+async function handleWholesaleInquiry(request: Request, env: Env): Promise<Response> {
+  try {
+    const body: any = await request.json();
+    const email = String(body?.email || '').trim();
+    const contactPerson = String(body?.contact_person || '').trim();
+    // Minimal validation: need a valid-looking email and at least one contact field
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return jsonResponse({ ok: false, error: 'Invalid email' }, 400);
+    }
+    if (!contactPerson) {
+      return jsonResponse({ ok: false, error: 'Contact person is required' }, 400);
+    }
+
+    const inquiry: WholesaleInquiry = {
+      id: crypto.randomUUID(),
+      business_name: String(body?.business_name || '').trim().slice(0, 200),
+      contact_person: contactPerson.slice(0, 200),
+      country: String(body?.country || '').trim().slice(0, 100),
+      email,
+      whatsapp: String(body?.whatsapp || '').trim().slice(0, 100),
+      website: String(body?.website || '').trim().slice(0, 200),
+      products: String(body?.products || '').trim().slice(0, 500),
+      quantity: String(body?.quantity || '').trim().slice(0, 200),
+      message: String(body?.message || '').trim().slice(0, 2000),
+      status: 'new',
+      created_at: new Date().toISOString()
+    };
+
+    // 1) Persist to D1
+    let saved = false;
+    if (env.DB) {
+      try {
+        await env.DB.prepare(
+          `INSERT INTO wholesale_inquiries
+           (id, business_name, contact_person, country, email, whatsapp, website, products, quantity, message, status, created_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`
+        ).bind(
+          inquiry.id, inquiry.business_name, inquiry.contact_person, inquiry.country,
+          inquiry.email, inquiry.whatsapp, inquiry.website, inquiry.products,
+          inquiry.quantity, inquiry.message, inquiry.status, inquiry.created_at
+        ).run();
+        saved = true;
+      } catch (e) {
+        console.error('D1 wholesale save failed', e);
+      }
+    }
+
+    // 2) Telegram notify (await so failure is visible in logs, but never blocks response)
+    let notified = false;
+    try {
+      notified = await sendWholesaleTelegram(env, inquiry);
+    } catch (e) {
+      console.error('wholesale telegram notify error', e);
+    }
+
+    return jsonResponse({ ok: true, id: inquiry.id, saved, notified });
+  } catch (err: any) {
+    return jsonResponse({ ok: false, error: err.message }, 500);
+  }
+}
+
+function sendWholesaleTelegram(env: Env, w: WholesaleInquiry): Promise<boolean> {
+  const token = env.BOT_TOKEN;
+  const chatId = env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return Promise.resolve(false);
+  const lines = [
+    '🏢 NEW WHOLESALE INQUIRY',
+    '',
+    `Business: ${w.business_name || '-'}`,
+    `Contact: ${w.contact_person || '-'}`,
+    `Country: ${w.country || '-'}`,
+    `Email: ${w.email || '-'}`,
+    `WhatsApp: ${w.whatsapp || '-'}`,
+    `Website: ${w.website || '-'}`,
+    `Products: ${w.products || '-'}`,
+    `Qty: ${w.quantity || '-'}`,
+    `Message: ${w.message || '-'}`,
+    '',
+    `ID: ${w.id}`,
+    `Time: ${w.created_at}`
+  ];
+  return fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text: lines.join('\n'), disable_web_page_preview: true })
+  })
+    .then(r => r.json())
+    .then((data: any) => {
+      if (!data.ok) console.error('wholesale telegram notify failed', data);
+      return !!data.ok;
+    })
+    .catch(e => {
+      console.error('wholesale telegram notify error', e);
+      return false;
+    });
+}
+
 async function handleAdminOrders(request: Request, env: Env, url: URL): Promise<Response> {
   const key = url.searchParams.get('key') || '';
   if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) {
@@ -454,6 +577,23 @@ async function handleAdminOrders(request: Request, env: Env, url: URL): Promise<
       `SELECT * FROM orders ORDER BY created_at DESC LIMIT ?`
     ).bind(limit).all();
     return jsonResponse({ count: (rows.results || []).length, orders: rows.results || [] });
+  } catch (err: any) {
+    return jsonResponse({ error: err.message }, 500);
+  }
+}
+
+async function handleAdminWholesale(request: Request, env: Env, url: URL): Promise<Response> {
+  const key = url.searchParams.get('key') || '';
+  if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
+  }
+  if (!env.DB) return jsonResponse({ error: 'DB not configured' }, 500);
+  const limit = Math.min(Number(url.searchParams.get('limit') || 50), 200);
+  try {
+    const rows = await env.DB.prepare(
+      `SELECT * FROM wholesale_inquiries ORDER BY created_at DESC LIMIT ?`
+    ).bind(limit).all();
+    return jsonResponse({ count: (rows.results || []).length, inquiries: rows.results || [] });
   } catch (err: any) {
     return jsonResponse({ error: err.message }, 500);
   }

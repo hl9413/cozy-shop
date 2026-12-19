@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact – VIBE STORE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --coral:#FF6B6B; --peach:#FF8E53; --mint:#4ECDC4; --bg:#FFF5F0; --text:#2D2D2D; --mid:#6B6B6B; --white:#fff; }
+  html, body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  header { display:flex; align-items:center; gap:10px; padding:12px 16px; background:rgba(255,245,240,0.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,107,107,0.1); position:sticky; top:0; z-index:50; }
+  .logo { font-family:'Nunito',sans-serif; font-weight:900; font-size:20px; color:var(--coral); }
+  .logo-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--mint); margin-left:2px; }
+  .header-spacer { flex:1; }
+  .lang-btn { background:#fff; border:1.5px solid rgba(255,107,107,0.25); border-radius:20px; padding:6px 12px; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--coral); cursor:pointer; }
+  .main-nav { display:flex; background:#fff; border-bottom:1px solid rgba(255,107,107,0.12); overflow-x:auto; }
+  .main-nav a { flex:1; min-width:70px; text-align:center; padding:11px 4px; text-decoration:none; color:var(--mid); font-family:'Nunito',sans-serif; font-weight:800; font-size:10px; letter-spacing:0.04em; white-space:nowrap; border-bottom:2px solid transparent; }
+  .main-nav a.active { color:var(--coral); border-bottom-color:var(--coral); }
+  .main-nav a .ic { display:block; font-size:15px; margin-bottom:2px; }
+  .wrap { max-width:560px; margin:0 auto; padding:18px 16px 40px; }
+  .hero { text-align:center; padding:18px 6px 10px; }
+  .hero-tag { display:inline-block; background:linear-gradient(135deg,var(--coral),var(--peach)); color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:11px; padding:5px 14px; border-radius:20px; letter-spacing:0.05em; }
+  .hero h1 { font-family:'Nunito',sans-serif; font-weight:900; font-size:30px; line-height:1.15; margin:14px 0 8px; }
+  .hero p { color:var(--mid); font-size:14px; line-height:1.6; }
+  .card { background:#fff; border-radius:18px; padding:20px 18px; margin-top:16px; box-shadow:0 6px 22px rgba(255,107,107,0.08); }
+  .card h2 { font-family:'Nunito',sans-serif; font-weight:900; font-size:18px; margin-bottom:14px; color:var(--coral); }
+  .contact-item { display:flex; align-items:center; gap:14px; padding:14px; background:var(--bg); border-radius:14px; margin-bottom:12px; text-decoration:none; }
+  .contact-item:last-child { margin-bottom:0; }
+  .contact-item .cic { font-size:26px; flex-shrink:0; }
+  .contact-item .ctxt { min-width:0; }
+  .contact-item .clabel { font-size:11px; color:var(--mid); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+  .contact-item .cval { font-size:15px; font-weight:800; color:var(--text); word-break:break-all; margin-top:2px; }
+  .contact-item.email .cval { color:var(--coral); }
+  .note { font-size:12px; color:var(--mid); text-align:center; margin-top:18px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VIBE<span class="logo-dot"></span></div>
+  <div class="header-spacer"></div>
+  <button class="lang-btn" id="lang-btn" onclick="toggleLang()">ES</button>
+</header>
+<nav class="main-nav">
+  <a href="/" data-i="navHome">🏠<span class="ic"></span>HOME</a>
+  <a href="/#cats" data-i="navShop">🛍️<span class="ic"></span>SHOP</a>
+  <a href="/wholesale.html" data-i="navWhole">🏢<span class="ic"></span>WHOLESALE</a>
+  <a href="/contact.html" class="active" data-i="navContact">📧<span class="ic"></span>CONTACT</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-tag" data-i="heroTag">💬 We're Here to Help</div>
+    <h1 data-i="heroTitle">Get In Touch</h1>
+    <p data-i="heroSub">Questions about products, orders or wholesale? Reach out anytime — we usually reply within 1-2 business days.</p>
+  </div>
+
+  <div class="card">
+    <h2 data-i="contactTitle">Contact Information</h2>
+    <a class="contact-item email" href="mailto:a1914653652@gmail.com">
+      <span class="cic">📧</span>
+      <span class="ctxt"><span class="clabel" data-i="emailLbl">Email</span><span class="cval">a1914653652@gmail.com</span></span>
+    </a>
+  </div>
+
+  <div class="card">
+    <h2 data-i="wholesaleTitle">Wholesale & Custom Orders</h2>
+    <p style="font-size:13px;line-height:1.7;color:var(--mid)" data-i="wholesaleBody">Looking for wholesale pricing or custom designs (MOQ 500/style/color)? Visit our Wholesale page and fill out the application form — we'd love to work with you.</p>
+    <a href="/wholesale.html" style="display:block;text-align:center;margin-top:14px;background:linear-gradient(135deg,var(--coral),var(--peach));color:#fff;text-decoration:none;border-radius:26px;padding:13px;font-family:'Nunito',sans-serif;font-weight:900;font-size:14px" data-i="wholesaleBtn">Go to Wholesale →</a>
+  </div>
+
+  <div class="note" data-i="note">VIBE STORE · Factory Direct · Worldwide Shipping 🌍</div>
+</div>
+
+<script>
+const I18N = {
+  en: { navHome:'🏠\nHOME', navShop:'🛍️\nSHOP', navWhole:'🏢\nWHOLESALE', navContact:'📧\nCONTACT', heroTag:"💬 We're Here to Help", heroTitle:'Get In Touch', heroSub:'Questions about products, orders or wholesale? Reach out anytime — we usually reply within 1-2 business days.', contactTitle:'Contact Information', emailLbl:'Email', wholesaleTitle:'Wholesale & Custom Orders', wholesaleBody:'Looking for wholesale pricing or custom designs (MOQ 500/style/color)? Visit our Wholesale page and fill out the application form — we\'d love to work with you.', wholesaleBtn:'Go to Wholesale →', note:'VIBE STORE · Factory Direct · Worldwide Shipping 🌍' },
+  zh: { navHome:'🏠\n首页', navShop:'🛍️\n商店', navWhole:'🏢\n批发', navContact:'📧\n联系', heroTag:'💬 随时为您服务', heroTitle:'联系我们', heroSub:'对产品、订单或批发有疑问？随时联系我们——我们通常在1-2个工作日内回复。', contactTitle:'联系方式', emailLbl:'邮箱', wholesaleTitle:'批发与定制', wholesaleBody:'需要批发价格或定制款式（每款每色起订500件）？访问我们的批发页面填写申请表——期待与您合作。', wholesaleBtn:'前往批发页面 →', note:'VIBE STORE · 工厂直供 · 全球发货 🌍' },
+  es: { navHome:'🏠\nINICIO', navShop:'🛍️\nTIENDA', navWhole:'🏢\nMAYOREO', navContact:'📧\nCONTACTO', heroTag:'💬 Estamos Aquí Para Ayudarte', heroTitle:'Contáctanos', heroSub:'¿Dudas sobre productos, pedidos o mayoreo? Escríbenos cuando quieras — usualmente respondemos en 1-2 días hábiles.', contactTitle:'Información de Contacto', emailLbl:'Email', wholesaleTitle:'Mayoreo y Pedidos Personalizados', wholesaleBody:'¿Buscas precios de mayoreo o diseños personalizados (MOQ 500/estilo/color)? Visita nuestra página de Mayoreo y llena el formulario — nos encantaría trabajar contigo.', wholesaleBtn:'Ir a Mayoreo →', note:'VIBE STORE · Directo de Fábrica · Envío Mundial 🌍' }
+};
+let lang = 'en';
+function setLang(L){
+  lang = L;
+  document.getElementById('lang-btn').textContent = L==='en'?'ES':L==='zh'?'EN':'中';
+  document.documentElement.lang = L==='zh'?'zh-CN':L==='es'?'es':'en';
+  const t = I18N[L];
+  document.querySelectorAll('[data-i]').forEach(el=>{ const v=t[el.dataset.i]; if(v==null)return; if(el.dataset.i.startsWith('nav')){ el.innerHTML=v.replace('\n','<span class="ic"></span>'); } else { el.textContent=v; } });
+}
+function toggleLang(){ setLang(lang==='en'?'es':lang==='es'?'zh':'en'); }
+setLang('en');
+</script>
+</body>
+</html>

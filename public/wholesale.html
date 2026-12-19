@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wholesale – VIBE STORE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --coral:#FF6B6B; --peach:#FF8E53; --mint:#4ECDC4; --bg:#FFF5F0; --text:#2D2D2D; --mid:#6B6B6B; --white:#fff; }
+  html, body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  header { display:flex; align-items:center; gap:10px; padding:12px 16px; background:rgba(255,245,240,0.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,107,107,0.1); position:sticky; top:0; z-index:50; }
+  .logo { font-family:'Nunito',sans-serif; font-weight:900; font-size:20px; color:var(--coral); }
+  .logo-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--mint); margin-left:2px; }
+  .header-spacer { flex:1; }
+  .lang-btn { background:#fff; border:1.5px solid rgba(255,107,107,0.25); border-radius:20px; padding:6px 12px; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--coral); cursor:pointer; }
+  .main-nav { display:flex; background:#fff; border-bottom:1px solid rgba(255,107,107,0.12); overflow-x:auto; }
+  .main-nav a { flex:1; min-width:70px; text-align:center; padding:11px 4px; text-decoration:none; color:var(--mid); font-family:'Nunito',sans-serif; font-weight:800; font-size:10px; letter-spacing:0.04em; white-space:nowrap; border-bottom:2px solid transparent; }
+  .main-nav a.active { color:var(--coral); border-bottom-color:var(--coral); }
+  .main-nav a .ic { display:block; font-size:15px; margin-bottom:2px; }
+  .wrap { max-width:560px; margin:0 auto; padding:18px 16px 40px; }
+  .hero { text-align:center; padding:18px 6px 10px; }
+  .hero-tag { display:inline-block; background:linear-gradient(135deg,var(--coral),var(--peach)); color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:11px; padding:5px 14px; border-radius:20px; letter-spacing:0.05em; }
+  .hero h1 { font-family:'Nunito',sans-serif; font-weight:900; font-size:30px; line-height:1.15; margin:14px 0 8px; }
+  .hero h1 .grad { background:linear-gradient(135deg,var(--coral),var(--peach)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { color:var(--mid); font-size:14px; line-height:1.6; }
+  .card { background:#fff; border-radius:18px; padding:18px; margin-top:16px; box-shadow:0 6px 22px rgba(255,107,107,0.08); }
+  .card h2 { font-family:'Nunito',sans-serif; font-weight:900; font-size:18px; margin-bottom:12px; color:var(--coral); }
+  .benefits { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .benefit { background:var(--bg); border-radius:12px; padding:12px; font-size:12.5px; line-height:1.5; }
+  .benefit .bi { font-size:20px; display:block; margin-bottom:5px; }
+  .cats { display:flex; flex-wrap:wrap; gap:8px; }
+  .cat { background:var(--bg); border:1.5px solid rgba(255,107,107,0.15); border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:700; }
+  .field { margin-top:12px; }
+  .field label { display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; }
+  .field label .req { color:var(--coral); }
+  .field input, .field select, .field textarea { width:100%; border:1.5px solid rgba(255,107,107,0.2); border-radius:10px; padding:11px 12px; font-family:'DM Sans',sans-serif; font-size:14px; background:#fffafa; color:var(--text); outline:none; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--coral); }
+  .field textarea { resize:vertical; min-height:80px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .prodgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+  .prodchk { display:flex; align-items:center; gap:7px; background:var(--bg); border-radius:10px; padding:9px 10px; font-size:12.5px; cursor:pointer; }
+  .prodchk input { width:16px; height:16px; accent-color:var(--coral); }
+  .submit { width:100%; margin-top:16px; background:linear-gradient(135deg,var(--coral),var(--peach)); color:#fff; border:none; border-radius:26px; padding:15px; font-family:'Nunito',sans-serif; font-weight:900; font-size:15px; cursor:pointer; box-shadow:0 6px 18px rgba(255,107,107,0.25); }
+  .submit:disabled { opacity:0.6; cursor:default; }
+  .note { font-size:11px; color:var(--mid); text-align:center; margin-top:10px; line-height:1.5; }
+  .success { text-align:center; padding:24px 10px; }
+  .success .chk { font-size:44px; }
+  .success h2 { font-family:'Nunito',sans-serif; font-weight:900; font-size:20px; margin:12px 0 8px; }
+  .success p { color:var(--mid); font-size:13px; line-height:1.6; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VIBE<span class="logo-dot"></span></div>
+  <div class="header-spacer"></div>
+  <button class="lang-btn" id="lang-btn" onclick="toggleLang()">ES</button>
+</header>
+<nav class="main-nav">
+  <a href="/" data-i="navHome">🏠<span class="ic"></span>HOME</a>
+  <a href="/#cats" data-i="navShop">🛍️<span class="ic"></span>SHOP</a>
+  <a href="/wholesale.html" class="active" data-i="navWhole">🏢<span class="ic"></span>WHOLESALE</a>
+  <a href="/contact.html" data-i="navContact">📧<span class="ic"></span>CONTACT</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-tag" data-i="heroTag">🔥 Factory Direct · MOQ 500</div>
+    <h1 data-i="heroTitle">Grow Your <span class="grad">Business</span> With Us</h1>
+    <p data-i="heroSub">Wholesale pricing on trendy shirts, leggings, bags & accessories. Custom designs welcome. Tell us what you need and we'll get back to you.</p>
+  </div>
+
+  <div class="card">
+    <h2 data-i="whyTitle">Why work with us</h2>
+    <div class="benefits">
+      <div class="benefit"><span class="bi">💰</span><span data-i="b1">Factory-direct wholesale prices</span></div>
+      <div class="benefit"><span class="bi">✂️</span><span data-i="b2">Custom designs, MOQ 500/style/color</span></div>
+      <div class="benefit"><span class="bi">🌍</span><span data-i="b3">Worldwide shipping</span></div>
+      <div class="benefit"><span class="bi">🤝</span><span data-i="b4">Long-term partner pricing</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i="catTitle">Product categories</h2>
+    <div class="cats">
+      <span class="cat">👔 Men's Shirts</span>
+      <span class="cat">👗 Women's Shirts</span>
+      <span class="cat">👖 Leggings</span>
+      <span class="cat">👜 Denim Bags</span>
+      <span class="cat">💎 Accessories</span>
+    </div>
+  </div>
+
+  <div class="card" id="form-card">
+    <h2 data-i="formTitle">Wholesale Application</h2>
+    <form id="wform">
+      <div class="row2">
+        <div class="field"><label data-i="lBusiness">Business name</label><input name="business_name" placeholder="Your company" /></div>
+        <div class="field"><label><span data-i="lContact">Contact person</span> <span class="req">*</span></label><input name="contact_person" placeholder="Full name" required /></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label><span data-i="lEmail">Business email</span> <span class="req">*</span></label><input name="email" type="email" placeholder="you@company.com" required /></div>
+        <div class="field"><label data-i="lCountry">Country</label><input name="country" placeholder="e.g. USA" /></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label data-i="lWhatsapp">WhatsApp</label><input name="whatsapp" placeholder="+1 555 000 0000" /></div>
+        <div class="field"><label data-i="lWebsite">Website / Social</label><input name="website" placeholder="yourstore.com" /></div>
+      </div>
+      <div class="field">
+        <label data-i="lProducts">Products you're interested in</label>
+        <div class="prodgrid">
+          <label class="prodchk"><input type="checkbox" name="prod" value="Men's Shirts" /> <span data-i="p1">Men's Shirts</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Women's Shirts" /> <span data-i="p2">Women's Shirts</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Leggings" /> <span data-i="p3">Leggings</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Denim Bags" /> <span data-i="p4">Denim Bags</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Accessories" /> <span data-i="p5">Accessories</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Custom designs" /> <span data-i="p6">Custom designs</span></label>
+        </div>
+      </div>
+      <div class="field"><label data-i="lQty">Estimated quantity</label><input name="quantity" placeholder="e.g. 500-1000 pcs" /></div>
+      <div class="field"><label data-i="lMessage">Message</label><textarea name="message" placeholder="Tell us about your business and needs..."></textarea></div>
+      <button type="submit" class="submit" id="submit-btn" data-i="submit">Send Application</button>
+      <div class="note" data-i="note">We'll review your application and get in touch within 1-2 business days.</div>
+    </form>
+  </div>
+
+  <div class="card success hidden" id="success-card">
+    <div class="chk">✅</div>
+    <h2 data-i="okTitle">Application sent!</h2>
+    <p data-i="okSub">Thanks for your interest. Our team will contact you shortly.</p>
+  </div>
+</div>
+
+<script>
+const I18N = {
+  en: { navHome:'🏠\nHOME', navShop:'🛍️\nSHOP', navWhole:'🏢\nWHOLESALE', navContact:'📧\nCONTACT', heroTag:'🔥 Factory Direct · MOQ 500', heroTitle:'Grow Your Business With Us', heroSub:"Wholesale pricing on trendy shirts, leggings, bags & accessories. Custom designs welcome. Tell us what you need and we'll get back to you.", whyTitle:'Why work with us', b1:'Factory-direct wholesale prices', b2:'Custom designs, MOQ 500/style/color', b3:'Worldwide shipping', b4:'Long-term partner pricing', catTitle:'Product categories', formTitle:'Wholesale Application', lBusiness:'Business name', lContact:'Contact person', lEmail:'Business email', lCountry:'Country', lWhatsapp:'WhatsApp', lWebsite:'Website / Social', lProducts:"Products you're interested in", p1:"Men's Shirts", p2:"Women's Shirts", p3:'Leggings', p4:'Denim Bags', p5:'Accessories', p6:'Custom designs', lQty:'Estimated quantity', lMessage:'Message', submit:'Send Application', note:"We'll review your application and get in touch within 1-2 business days.", okTitle:'Application sent!', okSub:'Thanks for your interest. Our team will contact you shortly.' },
+  zh: { navHome:'🏠\n首页', navShop:'🛍️\n商店', navWhole:'🏢\n批发', navContact:'📧\n联系', heroTag:'🔥 工厂直供 · 起订500', heroTitle:'和我们一起把生意做大', heroSub:'时尚衬衫、打底裤、包袋和配饰的批发价。支持来样定制。告诉我们您的需求，我们会尽快联系您。', whyTitle:'为什么选择我们', b1:'工厂直供批发价', b2:'支持定制，每款每色起订500件', b3:'全球发货', b4:'长期合作优惠价', catTitle:'产品类别', formTitle:'批发合作申请', lBusiness:'公司名称', lContact:'联系人', lEmail:'商务邮箱', lCountry:'国家', lWhatsapp:'WhatsApp', lWebsite:'网站 / 社交账号', lProducts:'感兴趣的产品', p1:'男式衬衫', p2:'女式衬衫', p3:'打底裤', p4:'牛仔包', p5:'配饰', p6:'定制款式', lQty:'预计采购量', lMessage:'留言', submit:'提交申请', note:'我们会在1-2个工作日内审核并与您联系。', okTitle:'申请已提交！', okSub:'感谢您的关注，我们的团队会尽快与您联系。' },
+  es: { navHome:'🏠\nINICIO', navShop:'🛍️\nTIENDA', navWhole:'🏢\nMAYOREO', navContact:'📧\nCONTACTO', heroTag:'🔥 Directo de Fábrica · MOQ 500', heroTitle:'Haz Crecer Tu Negocio Con Nosotros', heroSub:'Precios de mayoreo en camisas, leggings, bolsas y accesorios de moda. Diseños personalizados bienvenidos. Cuéntanos qué necesitas y te contactaremos.', whyTitle:'Por qué trabajar con nosotros', b1:'Precios de mayoreo directo de fábrica', b2:'Diseños personalizados, MOQ 500/estilo/color', b3:'Envío a todo el mundo', b4:'Precios de socio a largo plazo', catTitle:'Categorías de productos', formTitle:'Solicitud de Mayoreo', lBusiness:'Nombre de la empresa', lContact:'Persona de contacto', lEmail:'Email comercial', lCountry:'País', lWhatsapp:'WhatsApp', lWebsite:'Sitio web / Redes', lProducts:'Productos de tu interés', p1:'Camisas caballero', p2:'Camisas dama', p3:'Leggings', p4:'Bolsos de mezclilla', p5:'Accesorios', p6:'Diseños personalizados', lQty:'Cantidad estimada', lMessage:'Mensaje', submit:'Enviar Solicitud', note:'Revisaremos tu solicitud y te contactaremos en 1-2 días hábiles.', okTitle:'¡Solicitud enviada!', okSub:'Gracias por tu interés. Nuestro equipo te contactará pronto.' }
+};
+let lang = 'en';
+function setLang(L){
+  lang = L;
+  document.getElementById('lang-btn').textContent = L==='en'?'ES':L==='zh'?'EN':'中';
+  document.documentElement.lang = L==='zh'?'zh-CN':L==='es'?'es':'en';
+  const t = I18N[L];
+  document.querySelectorAll('[data-i]').forEach(el=>{ const v=t[el.dataset.i]; if(v==null)return; if(el.dataset.i.startsWith('nav')){ el.innerHTML=v.replace('\n','<span class="ic"></span>'); } else { el.textContent=v; } });
+}
+function toggleLang(){ setLang(lang==='en'?'es':lang==='es'?'zh':'en'); }
+setLang('en');
+
+document.getElementById('wform').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true; btn.textContent='Sending...';
+  const fd=new FormData(e.target);
+  const payload={
+    business_name: fd.get('business_name')||'',
+    contact_person: fd.get('contact_person')||'',
+    country: fd.get('country')||'',
+    email: fd.get('email')||'',
+    whatsapp: fd.get('whatsapp')||'',
+    website: fd.get('website')||'',
+    products: fd.getAll('prod').join(', '),
+    quantity: fd.get('quantity')||'',
+    message: fd.get('message')||''
+  };
+  try{
+    const r=await fetch('/api/wholesale-inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(d.ok){
+      document.getElementById('form-card').classList.add('hidden');
+      document.getElementById('success-card').classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }else{
+      alert('Error: '+(d.error||'Please try again'));
+      btn.disabled=false; btn.textContent=I18N[lang].submit;
+    }
+  }catch(err){
+    alert('Network error, please try again.');
+    btn.disabled=false; btn.textContent=I18N[lang].submit;
+  }
+});
+</script>
+</body>
+</html>

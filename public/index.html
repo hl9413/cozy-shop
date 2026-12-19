@@ -104,6 +104,12 @@
     }
     .lang-btn:active { transform: scale(0.94); }
 
+    /* ── MAIN NAV ── */
+    .main-nav { display: flex; background: #fff; border-bottom: 1px solid rgba(255,107,107,0.12); overflow-x: auto; }
+    .main-nav a { flex: 1; min-width: 66px; text-align: center; padding: 10px 3px; text-decoration: none; color: var(--mid); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .main-nav a.active { color: var(--coral); border-bottom-color: var(--coral); }
+    .main-nav a .ic { display: block; font-size: 15px; margin-bottom: 2px; }
+
     /* ── HERO ── */
     .hero { padding: 22px 18px 18px; }
     .hero-tag {
@@ -335,6 +341,14 @@
     <button class="lang-btn" id="lang-btn" onclick="toggleLang()">ES</button>
   </header>
 
+  <!-- MAIN NAV -->
+  <nav class="main-nav">
+    <a href="/" class="active" id="nav-home">🏠<span class="ic"></span>HOME</a>
+    <a href="/#cats" id="nav-shop">🛍️<span class="ic"></span>SHOP</a>
+    <a href="/wholesale.html" id="nav-whole">🏢<span class="ic"></span>WHOLESALE</a>
+    <a href="/contact.html" id="nav-contact">📧<span class="ic"></span>CONTACT</a>
+  </nav>
+
   <!-- HERO -->
   <section class="hero">
     <div class="hero-tag" id="h-tag">🔥 Factory Direct</div>
@@ -416,6 +430,7 @@
       pills: ['👔 Shirts','👖 Leggings','👜 Bags'],
       sec: '✨ All Drops', toast: '🛍️ Added to cart!',
       cartLbl: 'Cart', foot: 'Free worldwide shipping on orders $80+ 🌍', contact: 'Contact',
+      nav: ['🏠<span class="ic"></span>HOME','🛍️<span class="ic"></span>SHOP','🏢<span class="ic"></span>WHOLESALE','📧<span class="ic"></span>CONTACT'],
       customBanner: '<b>Custom made-to-order</b> · Your photo, your design · MOQ 500 pcs/style/color — contact seller to discuss',
       toggle: '中文', catAll: 'All', items: 'items',
       cats: { men_shirt:"Men's Shirts", women_shirt:"Women's Shirts", leggings:'Leggings', denim_bag:'Denim Bags', accessories:'Accessories' }
@@ -427,6 +442,7 @@
       pills: ['👔 衬衫','👖 紧身裤','👜 包包'],
       sec: '✨ 全部商品', toast: '🛍️ 已加入购物车！',
       cartLbl: '购物车', foot: '满 $80 全球免运费 🌍', contact: '联系我们',
+      nav: ['🏠<span class="ic"></span>首页','🛍️<span class="ic"></span>商店','🏢<span class="ic"></span>批发','📧<span class="ic"></span>联系'],
       customBanner: '<b>支持来样定制</b> · 按您的照片/设计定制 · 500件/款/色起订 — 定制请写信洽谈',
       toggle: 'ES', catAll: '全部', items: '件',
       cats: { men_shirt:'男衬衫', women_shirt:'女衬衫', leggings:'紧身裤', denim_bag:'牛仔包', accessories:'小饰品' }
@@ -438,6 +454,7 @@
       pills: ['👔 Camisas','👖 Leggings','👜 Bolsos'],
       sec: '✨ Todo el catálogo', toast: '🛍️ ¡Añadido al carrito!',
       cartLbl: 'Carrito', foot: 'Envío gratis en pedidos de $80+ 🌍', contact: 'Contacto',
+      nav: ['🏠<span class="ic"></span>INICIO','🛍️<span class="ic"></span>TIENDA','🏢<span class="ic"></span>MAYOREO','📧<span class="ic"></span>CONTACTO'],
       customBanner: '<b>Hecho a pedido</b> · Su foto, su diseño · Mínimo 500 piezas/estilo/color — contacte al vendedor',
       toggle: 'EN', catAll: 'Todo', items: 'artículos',
       cats: { men_shirt:'Camisas de hombre', women_shirt:'Camisas de mujer', leggings:'Leggings', denim_bag:'Bolsos de mezclilla', accessories:'Accesorios' }
@@ -481,6 +498,11 @@
     document.getElementById('contact-lbl').textContent = t.contact;
     document.getElementById('fab-lbl').textContent = t.cartLbl;
     document.getElementById('sec-count').textContent = shown.length + ' ' + t.items;
+    if (t.nav) {
+      ['nav-home','nav-shop','nav-whole','nav-contact'].forEach((id,i)=>{
+        document.getElementById(id).innerHTML = t.nav[i];
+      });
+    }
   }
 
   function buildCats() {

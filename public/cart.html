@@ -38,6 +38,10 @@
       transition: transform 0.15s;
     }
     .back-btn:active { transform: scale(0.9); }
+    .main-nav { display: flex; background: #fff; border-bottom: 1px solid rgba(255,107,107,0.12); overflow-x: auto; }
+    .main-nav a { flex: 1; min-width: 66px; text-align: center; padding: 9px 3px; text-decoration: none; color: var(--mid); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; border-bottom: 2px solid transparent; }
+    .main-nav a.active { color: var(--coral); border-bottom-color: var(--coral); }
+    .main-nav a .ic { display: block; font-size: 14px; margin-bottom: 1px; }
     .header-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px; }
     .header-title span {
       background: linear-gradient(135deg, var(--coral), var(--peach));
@@ -142,6 +146,13 @@
     <button class="back-btn" onclick="goBack()">←</button>
     <div class="header-title">🛍️ <span data-es="Mi carrito">My Cart</span></div>
   </header>
+
+  <nav class="main-nav">
+    <a href="/" data-es="🏠<span class='ic'></span>INICIO">🏠<span class="ic"></span>HOME</a>
+    <a href="/#cats" class="active" data-es="🛍️<span class='ic'></span>TIENDA">🛍️<span class="ic"></span>SHOP</a>
+    <a href="/wholesale.html" data-es="🏢<span class='ic'></span>MAYOREO">🏢<span class="ic"></span>WHOLESALE</a>
+    <a href="/contact.html" data-es="📧<span class='ic'></span>CONTACTO">📧<span class="ic"></span>CONTACT</a>
+  </nav>
 
   <div class="page">
     <!-- Empty state -->
