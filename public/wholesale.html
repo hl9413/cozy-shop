@@ -85,17 +85,21 @@
   <div class="card">
     <h2 data-i="catTitle">Product categories</h2>
     <div class="cats">
-      <span class="cat">👔 Men's Shirts</span>
-      <span class="cat">👗 Women's Shirts</span>
-      <span class="cat">👖 Leggings</span>
-      <span class="cat">👜 Denim Bags</span>
-      <span class="cat">💎 Accessories</span>
+      <span class="cat" data-i="cat1">👗 Women's Clothing</span>
+      <span class="cat" data-i="cat2">👖 Leggings</span>
+      <span class="cat" data-i="cat3">👜 Denim Bags</span>
+      <span class="cat" data-i="cat4">🧣 Scarves</span>
+      <span class="cat" data-i="cat5">💎 Fashion Accessories</span>
     </div>
   </div>
 
   <div class="card" id="form-card">
     <h2 data-i="formTitle">Wholesale Application</h2>
     <form id="wform">
+      <!-- Honeypot: hidden from real users; bots that fill it are silently rejected -->
+      <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label>Website confirmation <input type="text" name="website_confirm" tabindex="-1" autocomplete="off" /></label>
+      </div>
       <div class="row2">
         <div class="field"><label data-i="lBusiness">Business name</label><input name="business_name" placeholder="Your company" /></div>
         <div class="field"><label><span data-i="lContact">Contact person</span> <span class="req">*</span></label><input name="contact_person" placeholder="Full name" required /></div>
@@ -111,11 +115,11 @@
       <div class="field">
         <label data-i="lProducts">Products you're interested in</label>
         <div class="prodgrid">
-          <label class="prodchk"><input type="checkbox" name="prod" value="Men's Shirts" /> <span data-i="p1">Men's Shirts</span></label>
-          <label class="prodchk"><input type="checkbox" name="prod" value="Women's Shirts" /> <span data-i="p2">Women's Shirts</span></label>
-          <label class="prodchk"><input type="checkbox" name="prod" value="Leggings" /> <span data-i="p3">Leggings</span></label>
-          <label class="prodchk"><input type="checkbox" name="prod" value="Denim Bags" /> <span data-i="p4">Denim Bags</span></label>
-          <label class="prodchk"><input type="checkbox" name="prod" value="Accessories" /> <span data-i="p5">Accessories</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Women's Clothing" /> <span data-i="p1">Women's Clothing</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Leggings" /> <span data-i="p2">Leggings</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Denim Bags" /> <span data-i="p3">Denim Bags</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Scarves" /> <span data-i="p4">Scarves</span></label>
+          <label class="prodchk"><input type="checkbox" name="prod" value="Fashion Accessories" /> <span data-i="p5">Fashion Accessories</span></label>
           <label class="prodchk"><input type="checkbox" name="prod" value="Custom designs" /> <span data-i="p6">Custom designs</span></label>
         </div>
       </div>
@@ -135,9 +139,9 @@
 
 <script>
 const I18N = {
-  en: { navHome:'🏠\nHOME', navShop:'🛍️\nSHOP', navWhole:'🏢\nWHOLESALE', navContact:'📧\nCONTACT', heroTag:'🔥 Factory Direct · MOQ 500', heroTitle:'Grow Your Business With Us', heroSub:"Wholesale pricing on trendy shirts, leggings, bags & accessories. Custom designs welcome. Tell us what you need and we'll get back to you.", whyTitle:'Why work with us', b1:'Factory-direct wholesale prices', b2:'Custom designs, MOQ 500/style/color', b3:'Worldwide shipping', b4:'Long-term partner pricing', catTitle:'Product categories', formTitle:'Wholesale Application', lBusiness:'Business name', lContact:'Contact person', lEmail:'Business email', lCountry:'Country', lWhatsapp:'WhatsApp', lWebsite:'Website / Social', lProducts:"Products you're interested in", p1:"Men's Shirts", p2:"Women's Shirts", p3:'Leggings', p4:'Denim Bags', p5:'Accessories', p6:'Custom designs', lQty:'Estimated quantity', lMessage:'Message', submit:'Send Application', note:"We'll review your application and get in touch within 1-2 business days.", okTitle:'Application sent!', okSub:'Thanks for your interest. Our team will contact you shortly.' },
-  zh: { navHome:'🏠\n首页', navShop:'🛍️\n商店', navWhole:'🏢\n批发', navContact:'📧\n联系', heroTag:'🔥 工厂直供 · 起订500', heroTitle:'和我们一起把生意做大', heroSub:'时尚衬衫、打底裤、包袋和配饰的批发价。支持来样定制。告诉我们您的需求，我们会尽快联系您。', whyTitle:'为什么选择我们', b1:'工厂直供批发价', b2:'支持定制，每款每色起订500件', b3:'全球发货', b4:'长期合作优惠价', catTitle:'产品类别', formTitle:'批发合作申请', lBusiness:'公司名称', lContact:'联系人', lEmail:'商务邮箱', lCountry:'国家', lWhatsapp:'WhatsApp', lWebsite:'网站 / 社交账号', lProducts:'感兴趣的产品', p1:'男式衬衫', p2:'女式衬衫', p3:'打底裤', p4:'牛仔包', p5:'配饰', p6:'定制款式', lQty:'预计采购量', lMessage:'留言', submit:'提交申请', note:'我们会在1-2个工作日内审核并与您联系。', okTitle:'申请已提交！', okSub:'感谢您的关注，我们的团队会尽快与您联系。' },
-  es: { navHome:'🏠\nINICIO', navShop:'🛍️\nTIENDA', navWhole:'🏢\nMAYOREO', navContact:'📧\nCONTACTO', heroTag:'🔥 Directo de Fábrica · MOQ 500', heroTitle:'Haz Crecer Tu Negocio Con Nosotros', heroSub:'Precios de mayoreo en camisas, leggings, bolsas y accesorios de moda. Diseños personalizados bienvenidos. Cuéntanos qué necesitas y te contactaremos.', whyTitle:'Por qué trabajar con nosotros', b1:'Precios de mayoreo directo de fábrica', b2:'Diseños personalizados, MOQ 500/estilo/color', b3:'Envío a todo el mundo', b4:'Precios de socio a largo plazo', catTitle:'Categorías de productos', formTitle:'Solicitud de Mayoreo', lBusiness:'Nombre de la empresa', lContact:'Persona de contacto', lEmail:'Email comercial', lCountry:'País', lWhatsapp:'WhatsApp', lWebsite:'Sitio web / Redes', lProducts:'Productos de tu interés', p1:'Camisas caballero', p2:'Camisas dama', p3:'Leggings', p4:'Bolsos de mezclilla', p5:'Accesorios', p6:'Diseños personalizados', lQty:'Cantidad estimada', lMessage:'Mensaje', submit:'Enviar Solicitud', note:'Revisaremos tu solicitud y te contactaremos en 1-2 días hábiles.', okTitle:'¡Solicitud enviada!', okSub:'Gracias por tu interés. Nuestro equipo te contactará pronto.' }
+  en: { navHome:'🏠\nHOME', navShop:'🛍️\nSHOP', navWhole:'🏢\nWHOLESALE', navContact:'📧\nCONTACT', heroTag:'🔥 Factory Direct · MOQ 500', heroTitle:'Grow Your Business With Us', heroSub:"Wholesale pricing on women's clothing, leggings, denim bags, scarves & fashion accessories. Custom designs welcome. Tell us what you need and we'll get back to you.", whyTitle:'Why work with us', b1:'Factory-direct wholesale prices', b2:'Custom designs, MOQ 500/style/color', b3:'Worldwide shipping (incl. Mexico & USA)', b4:'Long-term partner pricing', catTitle:'Product categories', cat1:"👗 Women's Clothing", cat2:'👖 Leggings', cat3:'👜 Denim Bags', cat4:'🧣 Scarves', cat5:'💎 Fashion Accessories', formTitle:'Wholesale Application', lBusiness:'Business name', lContact:'Contact person', lEmail:'Business email', lCountry:'Country', lWhatsapp:'WhatsApp', lWebsite:'Website / Social', lProducts:"Products you're interested in", p1:"Women's Clothing", p2:'Leggings', p3:'Denim Bags', p4:'Scarves', p5:'Fashion Accessories', p6:'Custom designs', lQty:'Estimated quantity', lMessage:'Message', submit:'Send Application', note:"We'll review your application and get in touch within 1-2 business days.", okTitle:'Application sent!', okSub:'Thanks for your interest. Our team will contact you shortly.' },
+  zh: { navHome:'🏠\n首页', navShop:'🛍️\n商店', navWhole:'🏢\n批发', navContact:'📧\n联系', heroTag:'🔥 工厂直供 · 起订500', heroTitle:'和我们一起把生意做大', heroSub:'女装、打底裤、牛仔包、围巾和时尚配饰的批发价。支持来样定制。告诉我们您的需求，我们会尽快联系您。', whyTitle:'为什么选择我们', b1:'工厂直供批发价', b2:'支持定制，每款每色起订500件', b3:'全球发货（含墨西哥、美国）', b4:'长期合作优惠价', catTitle:'产品类别', cat1:'👗 女装', cat2:'👖 打底裤', cat3:'👜 牛仔包', cat4:'🧣 围巾', cat5:'💎 时尚配饰', formTitle:'批发合作申请', lBusiness:'公司名称', lContact:'联系人', lEmail:'商务邮箱', lCountry:'国家', lWhatsapp:'WhatsApp', lWebsite:'网站 / 社交账号', lProducts:'感兴趣的产品', p1:'女装', p2:'打底裤', p3:'牛仔包', p4:'围巾', p5:'时尚配饰', p6:'定制款式', lQty:'预计采购量', lMessage:'留言', submit:'提交申请', note:'我们会在1-2个工作日内审核并与您联系。', okTitle:'申请已提交！', okSub:'感谢您的关注，我们的团队会尽快与您联系。' },
+  es: { navHome:'🏠\nINICIO', navShop:'🛍️\nTIENDA', navWhole:'🏢\nMAYOREO', navContact:'📧\nCONTACTO', heroTag:'🔥 Directo de Fábrica · MOQ 500', heroTitle:'Haz Crecer Tu Negocio Con Nosotros', heroSub:'Precios de mayoreo en ropa de mujer, leggings, bolsos de mezclilla, bufandas y accesorios de moda. Atendemos especialmente a clientes en México y Estados Unidos. Diseños personalizados bienvenidos — cuéntanos qué necesitas y te contactamos por WhatsApp.', whyTitle:'Por qué trabajar con nosotros', b1:'Precios de mayoreo directo de fábrica', b2:'Diseños personalizados, MOQ 500/estilo/color', b3:'Envío a México y todo el mundo', b4:'Precios de socio a largo plazo', catTitle:'Categorías de productos', cat1:'👗 Ropa de mujer', cat2:'👖 Leggings', cat3:'👜 Bolsos de mezclilla', cat4:'🧣 Bufandas', cat5:'💎 Accesorios de moda', formTitle:'Solicitud de Mayoreo', lBusiness:'Nombre de la empresa', lContact:'Persona de contacto', lEmail:'Email comercial', lCountry:'País', lWhatsapp:'WhatsApp', lWebsite:'Sitio web / Redes', lProducts:'Productos de tu interés', p1:'Ropa de mujer', p2:'Leggings', p3:'Bolsos de mezclilla', p4:'Bufandas', p5:'Accesorios de moda', p6:'Diseños personalizados', lQty:'Cantidad estimada', lMessage:'Mensaje', submit:'Enviar Solicitud', note:'Revisaremos tu solicitud y te contactaremos en 1-2 días hábiles.', okTitle:'¡Solicitud enviada!', okSub:'Gracias por tu interés. Nuestro equipo te contactará pronto.' }
 };
 let lang = 'en';
 function setLang(L){
@@ -164,7 +168,8 @@ document.getElementById('wform').addEventListener('submit', async function(e){
     website: fd.get('website')||'',
     products: fd.getAll('prod').join(', '),
     quantity: fd.get('quantity')||'',
-    message: fd.get('message')||''
+    message: fd.get('message')||'',
+    website_confirm: fd.get('website_confirm')||''
   };
   try{
     const r=await fetch('/api/wholesale-inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});

@@ -88,11 +88,8 @@ export default {
     if (url.pathname === '/api/admin/orders' && request.method === 'GET') {
       return await handleAdminOrders(request, env, url);
     }
-
-    // Admin: list wholesale inquiries (B2B lead database)
-    if (url.pathname === '/api/admin/wholesale' && request.method === 'GET') {
-      return await handleAdminWholesale(request, env, url);
-    }
+    // NOTE: wholesale inquiries are intentionally NOT exposed via any public/admin
+    // HTTP read endpoint. Access them only via `wrangler d1 execute --remote` locally.
 
     // Admin: discover Telegram chat ids that recently messaged the bot
     if (url.pathname === '/api/admin/telegram-updates' && request.method === 'GET') {
@@ -467,35 +464,86 @@ interface WholesaleInquiry {
   created_at: string;
 }
 
+// --- server-side validation helpers (wholesale) ---
+const WS_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const WS_TEL_RE = /^[0-9+\-\s()]{6,25}$/;
+const WS_URL_RE = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/\S*)?$/i;
+const WS_ALLOWED_PRODUCTS = [
+  "Women's Clothing", 'Women Shirts', 'Leggings', 'Denim Bags', 'Scarves', 'Fashion Accessories',
+  'Custom designs', 'Custom', 'Women', 'Dresses', 'Tops', 'Bags', 'Scarf', 'Accessories'
+];
+function wsClean(v: any, max: number): string {
+  return String(v == null ? '' : v).replace(/[\x00-\x1f\x7f]/g, '').trim().slice(0, max);
+}
+function wsValidProducts(raw: string): boolean {
+  if (!raw) return true; // optional
+  // Split by comma and check at least one token is a known category (blocks garbage)
+  const tokens = raw.split(/[,;|]/).map(s => s.trim()).filter(Boolean);
+  if (!tokens.length) return true;
+  return tokens.some(t => WS_ALLOWED_PRODUCTS.some(a => a.toLowerCase() === t.toLowerCase() || t.toLowerCase().includes(a.toLowerCase())));
+}
+
 async function handleWholesaleInquiry(request: Request, env: Env): Promise<Response> {
   try {
     const body: any = await request.json();
-    const email = String(body?.email || '').trim();
-    const contactPerson = String(body?.contact_person || '').trim();
-    // Minimal validation: need a valid-looking email and at least one contact field
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return jsonResponse({ ok: false, error: 'Invalid email' }, 400);
+    if (!body || typeof body !== 'object') return jsonResponse({ ok: false, error: 'Invalid payload' }, 400);
+
+    // Honeypot: hidden field real users never fill. If filled, silently accept (do NOT store/notify).
+    if (wsClean(body.website_confirm, 200)) {
+      return jsonResponse({ ok: true }, 200);
     }
-    if (!contactPerson) {
-      return jsonResponse({ ok: false, error: 'Contact person is required' }, 400);
+
+    // Field-by-field validation
+    const email = wsClean(body.email, 254).toLowerCase();
+    const contactPerson = wsClean(body.contact_person, 100);
+    const businessName = wsClean(body.business_name, 200);
+    const country = wsClean(body.country, 100);
+    const whatsapp = wsClean(body.whatsapp, 30);
+    const website = wsClean(body.website, 200);
+    const products = wsClean(body.products, 500);
+    const quantity = wsClean(body.quantity, 100);
+    const message = wsClean(body.message, 2000);
+
+    const errors: string[] = [];
+    if (!WS_EMAIL_RE.test(email)) errors.push('Invalid email');
+    if (contactPerson.length < 2) errors.push('Contact person is required (min 2 chars)');
+    if (businessName.length > 200) errors.push('Business name too long');
+    if (whatsapp && !WS_TEL_RE.test(whatsapp)) errors.push('Invalid WhatsApp number');
+    if (website && !WS_URL_RE.test(website)) errors.push('Invalid website URL');
+    if (!wsValidProducts(products)) errors.push('Invalid product selection');
+    if (message.length > 2000) errors.push('Message too long');
+    if (errors.length) return jsonResponse({ ok: false, error: errors.join('; ') }, 400);
+
+    // Duplicate / spam guard: same email within 10 minutes -> throttled
+    if (env.DB) {
+      try {
+        const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+        const dup = await env.DB.prepare(
+          `SELECT id FROM wholesale_inquiries WHERE email = ? AND created_at >= ? LIMIT 1`
+        ).bind(email, since).first();
+        if (dup) return jsonResponse({ ok: false, error: 'Duplicate submission. Please wait before submitting again.' }, 429);
+      } catch (e) {
+        console.error('D1 wholesale dup-check failed', e);
+        // do not block submission on a check failure
+      }
     }
 
     const inquiry: WholesaleInquiry = {
       id: crypto.randomUUID(),
-      business_name: String(body?.business_name || '').trim().slice(0, 200),
-      contact_person: contactPerson.slice(0, 200),
-      country: String(body?.country || '').trim().slice(0, 100),
+      business_name: businessName,
+      contact_person: contactPerson,
+      country,
       email,
-      whatsapp: String(body?.whatsapp || '').trim().slice(0, 100),
-      website: String(body?.website || '').trim().slice(0, 200),
-      products: String(body?.products || '').trim().slice(0, 500),
-      quantity: String(body?.quantity || '').trim().slice(0, 200),
-      message: String(body?.message || '').trim().slice(0, 2000),
+      whatsapp,
+      website,
+      products,
+      quantity,
+      message,
       status: 'new',
       created_at: new Date().toISOString()
     };
 
-    // 1) Persist to D1
+    // 1) Persist to D1 FIRST — never lose a lead if Telegram fails
     let saved = false;
     if (env.DB) {
       try {
@@ -514,7 +562,7 @@ async function handleWholesaleInquiry(request: Request, env: Env): Promise<Respo
       }
     }
 
-    // 2) Telegram notify (await so failure is visible in logs, but never blocks response)
+    // 2) Telegram notify (isolated; failure never affects the stored lead or the response)
     let notified = false;
     try {
       notified = await sendWholesaleTelegram(env, inquiry);
@@ -577,23 +625,6 @@ async function handleAdminOrders(request: Request, env: Env, url: URL): Promise<
       `SELECT * FROM orders ORDER BY created_at DESC LIMIT ?`
     ).bind(limit).all();
     return jsonResponse({ count: (rows.results || []).length, orders: rows.results || [] });
-  } catch (err: any) {
-    return jsonResponse({ error: err.message }, 500);
-  }
-}
-
-async function handleAdminWholesale(request: Request, env: Env, url: URL): Promise<Response> {
-  const key = url.searchParams.get('key') || '';
-  if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) {
-    return jsonResponse({ error: 'Unauthorized' }, 401);
-  }
-  if (!env.DB) return jsonResponse({ error: 'DB not configured' }, 500);
-  const limit = Math.min(Number(url.searchParams.get('limit') || 50), 200);
-  try {
-    const rows = await env.DB.prepare(
-      `SELECT * FROM wholesale_inquiries ORDER BY created_at DESC LIMIT ?`
-    ).bind(limit).all();
-    return jsonResponse({ count: (rows.results || []).length, inquiries: rows.results || [] });
   } catch (err: any) {
     return jsonResponse({ error: err.message }, 500);
   }
