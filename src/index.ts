@@ -88,8 +88,14 @@ export default {
     if (url.pathname === '/api/admin/orders' && request.method === 'GET') {
       return await handleAdminOrders(request, env, url);
     }
-    // NOTE: wholesale inquiries are intentionally NOT exposed via any public/admin
-    // HTTP read endpoint. Access them only via `wrangler d1 execute --remote` locally.
+    // Admin: list wholesale inquiries (B2B lead database) — protected by ADMIN_KEY
+    if (url.pathname === '/api/admin/wholesale' && request.method === 'GET') {
+      return await handleAdminWholesale(request, env, url);
+    }
+    // Admin: update an inquiry's follow-up status — protected by ADMIN_KEY
+    if (url.pathname === '/api/admin/wholesale/status' && request.method === 'POST') {
+      return await handleAdminWholesaleStatus(request, env, url);
+    }
 
     // Admin: discover Telegram chat ids that recently messaged the bot
     if (url.pathname === '/api/admin/telegram-updates' && request.method === 'GET') {
@@ -625,6 +631,59 @@ async function handleAdminOrders(request: Request, env: Env, url: URL): Promise<
       `SELECT * FROM orders ORDER BY created_at DESC LIMIT ?`
     ).bind(limit).all();
     return jsonResponse({ count: (rows.results || []).length, orders: rows.results || [] });
+  } catch (err: any) {
+    return jsonResponse({ error: err.message }, 500);
+  }
+}
+
+// Admin: list wholesale inquiries (protected by ADMIN_KEY, never public)
+async function handleAdminWholesale(request: Request, env: Env, url: URL): Promise<Response> {
+  const key = url.searchParams.get('key') || '';
+  if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
+  }
+  if (!env.DB) return jsonResponse({ error: 'DB not configured' }, 500);
+
+  const limit = Math.min(Number(url.searchParams.get('limit') || 50), 200);
+  const status = (url.searchParams.get('status') || '').trim().slice(0, 30);
+  try {
+    let rows;
+    if (status) {
+      rows = await env.DB.prepare(
+        `SELECT * FROM wholesale_inquiries WHERE status = ? ORDER BY created_at DESC LIMIT ?`
+      ).bind(status, limit).all();
+    } else {
+      rows = await env.DB.prepare(
+        `SELECT * FROM wholesale_inquiries ORDER BY created_at DESC LIMIT ?`
+      ).bind(limit).all();
+    }
+    return jsonResponse({ count: (rows.results || []).length, inquiries: rows.results || [] });
+  } catch (err: any) {
+    return jsonResponse({ error: err.message }, 500);
+  }
+}
+
+// Admin: update follow-up status of a wholesale inquiry (protected by ADMIN_KEY)
+async function handleAdminWholesaleStatus(request: Request, env: Env, url: URL): Promise<Response> {
+  const key = url.searchParams.get('key') || '';
+  if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
+  }
+  if (!env.DB) return jsonResponse({ error: 'DB not configured' }, 500);
+  try {
+    const body: any = await request.json();
+    const id = String(body?.id || '').trim();
+    const status = String(body?.status || '').trim().slice(0, 30);
+    const allowed = ['new', 'contacted', 'qualified', 'quoted', 'won', 'lost'];
+    if (!id) return jsonResponse({ error: 'id is required' }, 400);
+    if (!allowed.includes(status)) {
+      return jsonResponse({ error: 'Invalid status. Allowed: ' + allowed.join(', ') }, 400);
+    }
+    const res = await env.DB.prepare(
+      `UPDATE wholesale_inquiries SET status = ? WHERE id = ?`
+    ).bind(status, id).run();
+    if (!res.success) return jsonResponse({ error: 'Update failed' }, 500);
+    return jsonResponse({ ok: true, id, status });
   } catch (err: any) {
     return jsonResponse({ error: err.message }, 500);
   }
