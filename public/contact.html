@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --coral:#FF6B6B; --peach:#FF8E53; --mint:#4ECDC4; --bg:#FFF5F0; --text:#2D2D2D; --mid:#6B6B6B; --white:#fff; }
+  :root { --coral:#C8532A; --peach:#D97A2B; --mint:#5A7A75; --bg:#EFECE4; --text:#22262A; --mid:#5E666E; --white:#fff; }
   html, body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-  header { display:flex; align-items:center; gap:10px; padding:12px 16px; background:rgba(255,245,240,0.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,107,107,0.1); position:sticky; top:0; z-index:50; }
+  header { display:flex; align-items:center; gap:10px; padding:12px 16px; background:rgba(239,236,228,0.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(200,83,42,0.1); position:sticky; top:0; z-index:50; }
   .logo { font-family:'Nunito',sans-serif; font-weight:900; font-size:20px; color:var(--coral); }
   .logo-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--mint); margin-left:2px; }
   .header-spacer { flex:1; }
-  .lang-btn { background:#fff; border:1.5px solid rgba(255,107,107,0.25); border-radius:20px; padding:6px 12px; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--coral); cursor:pointer; }
-  .main-nav { display:flex; background:#fff; border-bottom:1px solid rgba(255,107,107,0.12); overflow-x:auto; }
+  .lang-btn { background:#fff; border:1.5px solid rgba(200,83,42,0.25); border-radius:20px; padding:6px 12px; font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--coral); cursor:pointer; }
+  .main-nav { display:flex; background:#fff; border-bottom:1px solid rgba(200,83,42,0.12); overflow-x:auto; }
   .main-nav a { flex:1; min-width:70px; text-align:center; padding:11px 4px; text-decoration:none; color:var(--mid); font-family:'Nunito',sans-serif; font-weight:800; font-size:10px; letter-spacing:0.04em; white-space:nowrap; border-bottom:2px solid transparent; }
   .main-nav a.active { color:var(--coral); border-bottom-color:var(--coral); }
   .main-nav a .ic { display:block; font-size:15px; margin-bottom:2px; }
@@ -24,7 +24,7 @@
   .hero-tag { display:inline-block; background:linear-gradient(135deg,var(--coral),var(--peach)); color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:11px; padding:5px 14px; border-radius:20px; letter-spacing:0.05em; }
   .hero h1 { font-family:'Nunito',sans-serif; font-weight:900; font-size:30px; line-height:1.15; margin:14px 0 8px; }
   .hero p { color:var(--mid); font-size:14px; line-height:1.6; }
-  .card { background:#fff; border-radius:18px; padding:20px 18px; margin-top:16px; box-shadow:0 6px 22px rgba(255,107,107,0.08); }
+  .card { background:#fff; border-radius:18px; padding:20px 18px; margin-top:16px; box-shadow:0 6px 22px rgba(200,83,42,0.08); }
   .card h2 { font-family:'Nunito',sans-serif; font-weight:900; font-size:18px; margin-bottom:14px; color:var(--coral); }
   .contact-item { display:flex; align-items:center; gap:14px; padding:14px; background:var(--bg); border-radius:14px; margin-bottom:12px; text-decoration:none; }
   .contact-item:last-child { margin-bottom:0; }
@@ -34,7 +34,65 @@
   .contact-item .cval { font-size:15px; font-weight:800; color:var(--text); word-break:break-all; margin-top:2px; }
   .contact-item.email .cval { color:var(--coral); }
   .note { font-size:12px; color:var(--mid); text-align:center; margin-top:18px; line-height:1.6; }
-</style>
+
+    /* ===== FACTORY THEME ENHANCE (源工厂直供) ===== */
+    :root{
+      --rust:#C8532A; --rust-d:#A83F1E; --orange:#D97A2B; --brass:#D4A437;
+      --steel:#5A7A75; --steel-d:#3B5752; --char:#22262A; --iron:#2E343A;
+      --cement:#EFECE4; --cement-2:#E4DFD3; --paper:#F7F5EF; --line:rgba(34,38,42,.14);
+    }
+    html,body{ background:var(--cement)!important; color:var(--char)!important; }
+    /* 方角工业感 */
+    .cat,.pill,.lang-btn,.hero-tag,.card,.sk-card,.sk-img,.sk-line,
+    .add-cart-btn,.pay-btn,.submit,.field,.tab,.cta,.browse-btn,.rm-btn,
+    .qty-btn,.size-btn,.icard,.custom-banner,.success-box,.success,.browse-btn{
+      border-radius:3px!important;
+    }
+    .logo-dot{border-radius:1px!important;}
+    /* 标题：大写 + 字距 + 加重 */
+    .hero-h1,.sec-title,.header-title,.card-title,.desc-title,.info-name,.name,.hero-tag,.sec-head{
+      text-transform:uppercase; letter-spacing:.015em;
+    }
+    .hero-h1{ font-weight:900!important; }
+    .hero-h1 .grad{ background:linear-gradient(135deg,var(--rust),var(--brass))!important; -webkit-background-clip:text!important; -webkit-text-fill-color:transparent!important; background-clip:text!important; }
+    /* 工业斜条纹纹理（hero，极淡） */
+    .hero{ position:relative; }
+    .hero::after{
+      content:''; position:absolute; inset:0; pointer-events:none; opacity:.055; z-index:0;
+      background:repeating-linear-gradient(45deg,transparent,transparent 9px,var(--rust) 9px,var(--rust) 11px);
+    }
+    .hero > *{ position:relative; z-index:1; }
+    /* 顶部警示条 */
+    .marquee-bar{ background:var(--rust)!important; border-top:3px solid var(--brass); border-bottom:2px solid var(--char); }
+    .marquee-inner span::before{ content:'▰'; }
+    /* 深炭导航 + 黄铜高亮 */
+    header{ background:rgba(34,38,42,.96)!important; border-bottom:2px solid var(--rust)!important; }
+    .logo{ background:linear-gradient(135deg,var(--brass),var(--rust))!important; -webkit-background-clip:text!important; -webkit-text-fill-color:transparent!important; background-clip:text!important; }
+    .brand-sub{ -webkit-text-fill-color:#B9A88A!important; color:#B9A88A!important; }
+    .lang-btn{ background:var(--rust)!important; color:#fff!important; border:1px solid var(--brass)!important; box-shadow:none!important; }
+    .main-nav{ background:var(--iron)!important; border-bottom:2px solid var(--char)!important; }
+    .main-nav a{ color:#CFC9BB!important; }
+    .main-nav a.active{ color:var(--brass)!important; border-bottom-color:var(--brass)!important; }
+    /* 卡片硬边框 + 硬阴影 */
+    .card,.icard,.sk-card,.custom-banner,.success-box{ box-shadow:0 2px 0 rgba(34,38,42,.10)!important; border:1px solid var(--line)!important; }
+    /* 主按钮铁锈实心 */
+    .add-cart-btn,.pay-btn,.submit,.cta,.browse-btn{ background:var(--rust)!important; color:#fff!important; border:1px solid var(--rust-d)!important; }
+    /* 标签体系 */
+    .hero-tag{ background:rgba(200,83,42,.12)!important; border-color:rgba(200,83,42,.35)!important; color:var(--rust)!important; }
+    .hero-tag::before{ content:'⚙'; }
+    .pill-coral{ background:rgba(200,83,42,.12)!important; color:var(--rust)!important; border-color:rgba(200,83,42,.3)!important; }
+    .pill-mint{ background:rgba(90,122,117,.14)!important; color:var(--steel-d)!important; border-color:rgba(90,122,117,.35)!important; }
+    .pill-lemon{ background:rgba(212,164,55,.18)!important; color:#8A6A15!important; border-color:rgba(212,164,55,.4)!important; }
+    .custom-banner{ background:linear-gradient(135deg,rgba(90,122,117,.12),rgba(200,83,42,.10))!important; border:1.5px solid rgba(200,83,42,.3)!important; color:var(--steel-d)!important; }
+    .custom-banner b{ color:var(--rust)!important; }
+    /* 目录页 th/价格强调 */
+    .price,.hl{ color:var(--rust)!important; }
+    .tiers{ color:var(--steel-d)!important; }
+    .tabs .tab.active{ background:var(--rust)!important; color:#fff!important; }
+    /* 联系/批发页卡片标题 */
+    .cval,.bi,.benefit{ color:var(--char)!important; }
+  
+  </style>
 </head>
 <body>
 <header>
