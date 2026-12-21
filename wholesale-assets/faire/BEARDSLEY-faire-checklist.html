@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BEARDSLEY × Faire 申请 Checklist</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif; color: #222; background: #f4f4f4; margin: 0; padding: 24px; line-height: 1.55; }
+  .sheet { max-width: 880px; margin: 0 auto; background: #fff; padding: 40px 48px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+  .brand { font-size: 24px; font-weight: 800; letter-spacing: 3px; border-bottom: 4px solid #222; padding-bottom: 8px; }
+  .sub { font-size: 11px; letter-spacing: 1.5px; color: #777; text-transform: uppercase; margin: 6px 0 22px; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .meta { font-size: 12px; color: #777; margin-bottom: 18px; }
+
+  /* progress */
+  .prog-wrap { margin: 18px 0 26px; }
+  .prog-bar { height: 12px; background: #e9e5dd; border-radius: 0; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0; background: #C8532A; transition: width .2s; }
+  .prog-txt { font-size: 12px; color: #666; margin-top: 6px; }
+
+  h2 { font-size: 14px; letter-spacing: .5px; margin: 30px 0 10px; padding: 6px 0 6px 11px; border-left: 4px solid #C8532A; background: #faf8f4; }
+  h2 small { font-weight: 400; color: #888; font-size: 11px; margin-left: 8px; }
+  ul.ck { list-style: none; padding: 0; margin: 0 0 8px; }
+  ul.ck li { display: flex; gap: 10px; padding: 7px 4px; border-bottom: 1px dashed #eee; font-size: 13px; align-items: flex-start; }
+  ul.ck li:last-child { border-bottom: none; }
+  ul.ck input[type=checkbox] { margin-top: 3px; width: 16px; height: 16px; flex: 0 0 16px; accent-color: #C8532A; cursor: pointer; }
+  ul.ck label { flex: 1; cursor: pointer; }
+  ul.ck li.done label { color: #999; text-decoration: line-through; }
+  .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 2px; margin-left: 6px; vertical-align: middle; font-weight: 600; }
+  .tag.file { background: #e8f0fb; color: #1c5fb0; }
+  .tag.money { background: #fdeee8; color: #b3461f; }
+  .tag.warn { background: #fff3d6; color: #8a6100; }
+  code { background: #f2f2f2; padding: 1px 5px; font-size: 12px; border-radius: 2px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border: 1px solid #e2ddd2; padding: 12px 14px; background: #fcfbf8; }
+  .box h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .5px; color: #555; text-transform: uppercase; }
+  .box table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .box td { padding: 4px 0; border-bottom: 1px solid #efeae0; }
+  .box td:last-child { text-align: right; font-weight: 600; }
+  .box td:last-child.red { color: #b3461f; }
+
+  .note { font-size: 11.5px; color: #777; border-top: 1px dashed #ccc; margin-top: 22px; padding-top: 12px; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
+  button { font-size: 12px; padding: 6px 14px; border: 1px solid #222; background: #222; color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: #222; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { box-shadow: none; padding: 0; max-width: none; }
+    .toolbar { display: none; }
+    .prog-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="brand">BEARDSLEY</div>
+  <div class="sub">Faire application checklist &nbsp;·&nbsp; VIBE STORE / milanstreet.store</div>
+
+  <h1>Faire 申请 Checklist</h1>
+  <div class="meta">商标 No.33232330（25类）· 注册人 Chen Xujun · 申请主体：个人 · 收款：Payoneer 美元账户 · 更新 2026-12-21</div>
+
+  <div class="toolbar">
+    <button onclick="window.print()">打印 / 存 PDF</button>
+    <button class="ghost" onclick="resetAll()">清空勾选</button>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="fill"></div></div>
+    <div class="prog-txt" id="progtxt">进度 0 / 0</div>
+  </div>
+
+  <!-- ============ 阶段 0 ============ -->
+  <h2>① 申请前确认 <small>3 分钟，先确认条件是否齐</small></h2>
+  <ul class="ck">
+    <li><input type="checkbox" id="c1"><label for="c1">Payoneer：个人户，美元收款功能已开</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">记下 Payoneer 三样信息：<b>Account holder name</b>（应为 陈旭俊 / Chen Xujun）、<b>Routing number</b>、<b>Account number</b> <span class="tag money">收款关键</span></label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">确认 Payoneer 账户名拼写与商标注册人完全一致（Chen Xujun）</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">准备一个没注册过 Faire 的独立邮箱</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">CNIPA 商标注册证扫描件在手（No.33232330，清晰可读）<span class="tag file">证明</span></label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">确认 Faire 申请主体填个人：<b>Chen Xujun / Sole proprietor</b>（与商标、Payoneer 一致）</label></li>
+  </ul>
+
+  <!-- ============ 阶段 1 ============ -->
+  <h2>② 材料准备 <small>文件都在 wholesale-assets/faire/</small></h2>
+  <ul class="ck">
+    <li><input type="checkbox" id="c7"><label for="c7">打开 <code>BEARDSLEY-brand-ownership-declaration.html</code> → 打印 → 签名 → 存 PDF <span class="tag file">品牌所有权声明</span></label></li>
+    <li><input type="checkbox" id="c8"><label for="c8">CNIPA 商标注册证扫描件（jpg/pdf）</label></li>
+    <li><input type="checkbox" id="c9"><label for="c9">产品目录：<code>faire-line-sheet.html</code> 或 <code>faire-line-sheet.csv</code>（51 款，keystone 定价）<span class="tag file">line sheet</span></label></li>
+    <li><input type="checkbox" id="c10"><label for="c10">51 张主图：已备齐、白底 ≥800×800（<code>wholesale-assets/faire/images-white/</code>）</label></li>
+    <li><input type="checkbox" id="c11"><label for="c11">文案：打开 <code>BEARDSLEY-application-text.txt</code> 备用（复制粘贴）</label></li>
+  </ul>
+
+  <!-- ============ 阶段 2 ============ -->
+  <h2>③ 填写申请表单 <small>逐字段照抄，别自己意译</small></h2>
+  <ul class="ck">
+    <li><input type="checkbox" id="c12"><label for="c12">Brand name → 填 <b>BEARDSLEY</b>（与商标证一字不差）</label></li>
+    <li><input type="checkbox" id="c13"><label for="c13">主体/法人 → Chen Xujun（Individual / Sole proprietor）</label></li>
+    <li><input type="checkbox" id="c14"><label for="c14">About your brand → 粘贴 txt 的 <b>BRAND OWNERSHIP STATEMENT</b> 段</label></li>
+    <li><input type="checkbox" id="c15"><label for="c15">Brand story / description → 粘贴 txt 的 <b>BRAND STORY</b> 段</label></li>
+    <li><input type="checkbox" id="c16"><label for="c16">上传品牌/商标证明 → 签字 PDF（c7）+ 商标证扫描件（c8）</label></li>
+    <li><input type="checkbox" id="c17"><label for="c17">上传产品目录 / line sheet（c9）</label></li>
+    <li><input type="checkbox" id="c18"><label for="c18">收款信息 Payouts → Payoneer 的 Routing + Account number + Account holder name <span class="tag money">收款关键</span></label></li>
+    <li><input type="checkbox" id="c19"><label for="c19">税表 W-8 → non-US individual，如实填（受益所有人、注册国、永久地址）</label></li>
+    <li><input type="checkbox" id="c20"><label for="c20">核对全部字段 → <b>提交申请</b></label></li>
+  </ul>
+
+  <!-- ============ 阶段 3 ============ -->
+  <h2>④ 提交之后 <small>3–14 天出结果</small></h2>
+  <ul class="ck">
+    <li><input type="checkbox" id="c21"><label for="c21">记下申请日期 + 收到确认邮件</label></li>
+    <li><input type="checkbox" id="c22"><label for="c22">通过 → 进入 onboarding 设 payout / 上架 SKU</label></li>
+    <li><input type="checkbox" id="c23"><label for="c23">被拒 → 等 60–90 天，按反馈改进后再投</label></li>
+  </ul>
+
+  <!-- ============ 数字 ============ -->
+  <h2>⑤ 关键数字 / 规则（贴在旁边）</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Faire 费用</h3>
+      <table>
+        <tr><td>新零售商首单佣金</td><td class="red">25%</td></tr>
+        <tr><td>复购佣金</td><td>15%</td></tr>
+        <tr><td>Faire Direct 老客订单</td><td>0%</td></tr>
+        <tr><td>回款：30 天到账</td><td>免费</td></tr>
+        <tr><td>回款：次日到账</td><td>3%</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h3>硬约束</h3>
+      <table>
+        <tr><td>发货</td><td>只能自己发</td></tr>
+        <tr><td>中国在开放名单</td><td class="red">否（可申请）</td></tr>
+        <tr><td>审核通过</td><td>不保证</td></tr>
+        <tr><td>Payoneer 年费</td><td>≥$6000/年免</td></tr>
+        <tr><td>首单 $1000 到手</td><td>≈ $731</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>⑥ 已知风险 / 边界（心里有数）</h2>
+  <ul class="ck">
+    <li><input type="checkbox" id="c24"><label for="c24">商标 25 类不含箱包——7 款牛仔包（18类）不在商标覆盖内 <span class="tag warn">边界</span></label></li>
+    <li><input type="checkbox" id="c25"><label for="c25">"裤子"未在核定项单列（属"服装"大类）——一般不影响，但知晓</label></li>
+    <li><input type="checkbox" id="c26"><label for="c26">白底图 p102 原图带中文水印、p104 误留烛台——如需再修 <span class="tag warn">瑕疵</span></label></li>
+    <li><input type="checkbox" id="c27"><label for="c27">Faire 禁"转卖/改牌换包装"，只能卖自己的 BEARDSLEY 品牌</label></li>
+  </ul>
+
+  <div class="note">
+    勾选状态保存在本机浏览器（localStorage），关掉重开仍在。文件位于 <code>F:\cozy-shop\cozy-shop\wholesale-assets\faire\</code>，未部署上线，不影响站点。<br>
+    实际表单字段以 Faire 申请页面为准；本表为流程对照，字段名可能略有差异。
+  </div>
+
+</div>
+
+<script>
+  const boxes = () => Array.from(document.querySelectorAll('input[type=checkbox]'));
+  function key(id){ return 'beardsley_faire_ck_' + id; }
+  function refresh(){
+    const all = boxes();
+    let done = 0;
+    all.forEach(b => { b.parentElement.classList.toggle('done', b.checked); if (b.checked) done++; });
+    document.getElementById('fill').style.width = (all.length ? done / all.length * 100 : 0) + '%';
+    document.getElementById('progtxt').textContent = '进度 ' + done + ' / ' + all.length;
+  }
+  document.addEventListener('change', e => {
+    if (e.target.type === 'checkbox') { localStorage.setItem(key(e.target.id), e.target.checked ? '1' : '0'); refresh(); }
+  });
+  boxes().forEach(b => {
+    if (localStorage.getItem(key(b.id)) === '1') b.checked = true;
+  });
+  function resetAll(){ boxes().forEach(b => { b.checked = false; localStorage.removeItem(key(b.id)); }); refresh(); }
+  refresh();
+</script>
+</body>
+</html>
