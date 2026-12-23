@@ -3,10 +3,12 @@ node_modules/
 .admin-key.txt
 .dev.vars
 .env*
-*.bak
+*.bak*
 dist/
 *.log
 .cart_script_check.js
 __pycache__/
 .backup/
 tmpfetch/
+*_tmp.py
+*_tmp.js
